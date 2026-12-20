@@ -12,7 +12,22 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <meta name="theme-color" content="#1a3a2a">
-<title>My Property Decision — MyPayPicture</title>
+<title>Buy-to-Let vs Limited Company Calculator | My Property Decision</title>
+<meta name="description" content="Compare owning a rental property personally versus through a limited company, with Section 24, corporation tax and the stamp duty surcharge all modelled.">
+
+<meta name="keywords" content="buy to let limited company calculator, section 24 calculator">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyPayPicture">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://mypaypicture.com/property-decision.html">
+<meta property="og:title" content="Buy-to-Let vs Limited Company Calculator | My Property Decision">
+<meta property="og:description" content="Compare owning a rental property personally versus through a limited company, with Section 24, corporation tax and the stamp duty surcharge all modelled.">
+<meta property="og:image" content="https://mypaypicture.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Buy-to-Let vs Limited Company Calculator | My Property Decision">
+<meta name="twitter:description" content="Compare owning a rental property personally versus through a limited company, with Section 24, corporation tax and the stamp duty surcharge all modelled.">
+<meta name="twitter:image" content="https://mypaypicture.com/og-image.png">
 <link rel="canonical" href="https://mypaypicture.com/property-decision.html">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,700&display=swap" rel="stylesheet">
 
@@ -566,6 +581,79 @@
   }
 
 </style>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mypaypicture.com/property-decision.html#app",
+   "name": "My Property Decision",
+   "url": "https://mypaypicture.com/property-decision.html",
+   "description": "Compare buy-to-let ownership personally versus through a limited company.",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP"
+   },
+   "publisher": {
+    "@id": "https://mypaypicture.com/#org"
+   },
+   "audience": {
+    "@type": "Audience",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "United Kingdom"
+    }
+   },
+   "inLanguage": "en-GB"
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://mypaypicture.com/#org",
+   "name": "MyPayPicture",
+   "url": "https://mypaypicture.com/",
+   "description": "Free, independent UK personal finance calculators.",
+   "email": "hello@mypaypicture.com"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "MyPayPicture",
+     "item": "https://mypaypicture.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "My Property Decision",
+     "item": "https://mypaypicture.com/property-decision.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mypaypicture.com/property-decision.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Should I buy a rental property in a limited company?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on your tax position. Since Section 24, individual landlords can no longer deduct mortgage interest from rental income, receiving only a 20% tax credit instead. Higher-rate taxpayers with mortgaged properties often pay less tax through a company, but companies bring extra costs, and extracting profit is taxed again as dividends."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -658,7 +746,7 @@
       <h1>Buy-to-let,<br><em>properly modelled.</em></h1>
       <p>Compare owning personally versus through a limited company, with Section 24, corporation tax and stamp duty surcharges.</p>
       <a class="hero-cta" href="#start">Start here &mdash; the calculator is free <span class="arrow">&#9662;</span></a>
-      <div class="hero-trust"><span><span class="tick" style="color:var(--sky)">&#10003;</span> Free, no signup</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> Nothing stored</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> 2025/26 rates</span></div>
+      <div class="hero-trust"><span><span class="tick" style="color:var(--sky)">&#10003;</span> Free, no signup</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> Nothing stored</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> 2026/27 rates</span></div>
     </div>
     <div class="hero-visual">
       <div class="hero-visual-frame">
@@ -916,6 +1004,18 @@
         <div class="radio-btn" id="own_ltd" onclick="selectOwnership('ltd')">Ltd company</div>
       </div>
       <p class="hint" id="ownershipHint">Personally is simpler. Limited company is best for higher-rate taxpayers building a portfolio.</p>
+    </div>
+
+    <div class="field-group">
+      <div class="toggle-row" onclick="toggle2027()" style="border-top:1px solid var(--border);">
+        <div class="toggle-row-icon">&#128197;</div>
+        <div class="toggle-row-label">Apply April 2027 property income tax rates <span style="font-weight:400;font-size:0.78rem;color:var(--slate-soft);display:block;margin-top:0.1rem;">24% / 44% / 49% instead of 20% / 40% / 45%</span></div>
+        <div class="toggle-pill" id="pill2027"><div class="toggle-pill-dot"></div></div>
+      </div>
+      <div id="note2027" class="alert-box warning" style="display:none;margin-top:0.75rem;">
+        <h4>&#9888;&#65039; Rental profits are taxed higher from April 2027</h4>
+        <p>From 6 April 2027 property income is taxed at <strong>24%, 44% and 49%</strong> rather than the normal Income Tax rates, following increases announced in the 2025 and 2026 Budgets. Company ownership is unaffected, so this widens the gap in favour of a limited company for mortgaged higher-rate landlords.</p>
+      </div>
     </div>
 
     <div id="ltdInfoBox" style="display:none;">
@@ -1265,7 +1365,7 @@
   // ── SWITCHER ──────────────────────────────────────────────────────────────
 
   // ── STATE ─────────────────────────────────────────────────────────────────
-  var isFTB=true, ownershipType='personal', projYears=10;
+  var isFTB=true, ownershipType='personal', projYears=10, use2027Rates=false;
   var fmt=function(n){var s='\u00a3'+Math.round(Math.abs(n)).toLocaleString('en-GB');return n<0?'\u2212'+s:s;};
   var fmtK=function(n){
     var neg = n < 0;
@@ -1490,6 +1590,15 @@
     }
   }
 
+  function toggle2027(){
+    use2027Rates = !use2027Rates;
+    document.getElementById('pill2027').classList.toggle('on', use2027Rates);
+    document.getElementById('note2027').style.display = use2027Rates ? 'block' : 'none';
+    if (typeof gaEvent === 'function') gaEvent('toggle_2027_rates', {tool:'MyPropertyDecision', on:use2027Rates});
+    if (typeof calcAll === 'function') calcAll();
+    else if (typeof recalc === 'function') recalc();
+  }
+
   function selectOwnership(type){
     ownershipType=type;
     document.getElementById('own_personal').classList.toggle('selected',type==='personal');
@@ -1521,6 +1630,17 @@
     if(salary<=125140)return 0.40;
     return 0.45;
   }
+
+  // Property income rates from 6 April 2027 (Autumn Budget 2026):
+  // 2 points added in Budget 2025 and 2 more in Budget 2026, so 24% / 44% / 49%.
+  function propertyRate(salary){
+    if(salary<=12570)return 0;
+    if(salary<=50270)return 0.24;
+    if(salary<=125140)return 0.44;
+    return 0.49;
+  }
+  // Which rates to apply to rental profit
+  function rentalRate(salary){ return use2027Rates ? propertyRate(salary) : marginalRate(salary); }
 
   // ── MORTGAGE ─────────────────────────────────────────────────────────────
   function monthlyMortgage(loan,rate,term){
@@ -1605,7 +1725,8 @@
     } else {
       // Section 24: tax on income minus costs (not interest), then 20% credit
       var taxableRental = annualRental - btlCosts;
-      var taxOnRental = Math.max(0,taxableRental*mRate);
+      var rRate = rentalRate(income);
+      var taxOnRental = Math.max(0,taxableRental*rRate);
       var s24Credit = annualInterest*0.20;
       annualTax = Math.max(0,taxOnRental-s24Credit);
       annualProfit = annualRental - annualInterest - btlCosts - annualTax;
@@ -1929,7 +2050,7 @@
 
   // ── CHAT ──────────────────────────────────────────────────────────────────
   var WORKER_URL='https://mypaypicture-api.proud-truth-9c88.workers.dev';
-  var SYS='You are a helpful UK personal finance assistant embedded in MyPayPicture\'s My Property Decision tool. This tool helps people compare three options for their deposit: buying a home to live in, buying a property to rent out (personally or via a limited company SPV), or staying in rental and investing the deposit instead.\n\nKey topics: stamp duty (2025 rates, BTL 3% surcharge), mortgage affordability (4.5x income), buy-to-let yields, Section 24 mortgage interest restriction, limited company SPV structure, corporation tax (25%), opportunity cost, capital growth assumptions, rental income taxation.\n\nAlways: UK English, 2024/25 rates, general information only (not personalised advice), recommend a mortgage broker or financial adviser for personalised guidance.';
+  var SYS='You are a helpful UK personal finance assistant embedded in MyPayPicture\'s My Property Decision tool. This tool helps people compare three options for their deposit: buying a home to live in, buying a property to rent out (personally or via a limited company SPV), or staying in rental and investing the deposit instead.\n\nKey topics: stamp duty (2025 rates, BTL 3% surcharge), mortgage affordability (4.5x income), buy-to-let yields, Section 24 mortgage interest restriction, limited company SPV structure, corporation tax (25%), opportunity cost, capital growth assumptions, rental income taxation.\n\nAlways: UK English, 2026/27 rates (property income taxed at 24/44/49% from April 2027), general information only (not personalised advice), recommend a mortgage broker or financial adviser for personalised guidance.';
   var chatHist=[],chatBusy=false;
 
   function chatAddMsg(role,text,typing){
