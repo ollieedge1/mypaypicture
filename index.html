@@ -74,9 +74,77 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
-<title>MyPayPicture — See your complete financial picture</title>
+<title>Free UK Tax & Pension Calculators | MyPayPicture</title>
+<meta name="description" content="Twelve free UK finance calculators for pensions, tax, property and retirement. Work out your pension contributions, reclaim bonus tax, check inheritance tax and more. No signup, nothing stored.">
+
+<meta name="keywords" content="UK pension calculator, tax calculator UK, retirement calculator">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyPayPicture">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://mypaypicture.com/">
+<meta property="og:title" content="Free UK Tax & Pension Calculators | MyPayPicture">
+<meta property="og:description" content="Twelve free UK finance calculators for pensions, tax, property and retirement. Work out your pension contributions, reclaim bonus tax, check inheritance tax and more. No signup, nothing stored.">
+<meta property="og:image" content="https://mypaypicture.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free UK Tax & Pension Calculators | MyPayPicture">
+<meta name="twitter:description" content="Twelve free UK finance calculators for pensions, tax, property and retirement. Work out your pension contributions, reclaim bonus tax, check inheritance tax and more. No signup, nothing stored.">
+<meta name="twitter:image" content="https://mypaypicture.com/og-image.png">
 <link rel="canonical" href="https://mypaypicture.com/">
 <style>
+  /* ── P5: seasonal line ────────────────────────────────────── */
+  /* SEASONAL — remove in February, see SEASONAL-REVERT.md */
+  .hero-season {
+    font-size: 0.86rem; font-weight: 700; color: var(--yellow, #ffdb00);
+    margin: 0 0 1.1rem; letter-spacing: -0.01em;
+  }
+
+  /* ── C1: intent router ──────────────────────────────────── */
+  .intent { margin: 0 0 2.75rem; }
+  .intent-q {
+    font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em;
+    color: var(--ink, #314855); margin-bottom: 1rem;
+  }
+  .intent-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.75rem;
+  }
+  .intent-card {
+    display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto;
+    column-gap: 0.7rem; row-gap: 0.5rem; align-items: start;
+    padding: 1.05rem 1.1rem; border-radius: 16px;
+    background: var(--surface, #fff); border: 1.5px solid var(--border);
+    text-decoration: none; color: inherit;
+    transition: border-color 0.18s, transform 0.18s, box-shadow 0.18s;
+  }
+  .intent-card:hover {
+    border-color: var(--sky, #5cc3e8); transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(0,0,0,0.07);
+  }
+  .intent-ico { grid-row: 1 / span 2; font-size: 1.4rem; line-height: 1; }
+  .intent-txt {
+    font-size: 0.93rem; font-weight: 700; line-height: 1.4;
+    color: var(--ink, #314855); letter-spacing: -0.01em;
+  }
+  .intent-go {
+    font-size: 0.8rem; font-weight: 700; color: var(--sky-dark, #2a7a9a);
+  }
+  .intent-or {
+    font-size: 0.82rem; color: var(--slate-soft, #5a7282);
+    margin-top: 1.1rem; text-align: center;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .intent-card { transition: none; }
+    .intent-card:hover { transform: none; }
+  }
+
+  .sanity-note {
+    display:none; margin-top:0.4rem; font-size:0.76rem; line-height:1.45;
+    color:#92400e; background:#fffbeb; border:1px solid #fde68a;
+    border-radius:8px; padding:0.45rem 0.6rem;
+  }
+  .sanity-note.show { display:block; }
+
   /* ── EMMA-INSPIRED PALETTE ──────────────────────────────────────────────── */
   :root {
     --ink:         #314855;   /* Emma Pickled Bluewood */
@@ -608,6 +676,151 @@
   }
 
 </style>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://mypaypicture.com/#org",
+   "name": "MyPayPicture",
+   "url": "https://mypaypicture.com/",
+   "description": "Free, independent UK personal finance calculators. No ads, no product sales, no data collection.",
+   "email": "hello@mypaypicture.com",
+   "areaServed": {
+    "@type": "Country",
+    "name": "United Kingdom"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mypaypicture.com/#site",
+   "url": "https://mypaypicture.com/",
+   "name": "MyPayPicture",
+   "publisher": {
+    "@id": "https://mypaypicture.com/#org"
+   },
+   "inLanguage": "en-GB"
+  },
+  {
+   "@type": "ItemList",
+   "name": "UK personal finance calculators",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "My Financial Plan",
+     "url": "https://mypaypicture.com/financial-plan.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "My Pension Optimiser",
+     "url": "https://mypaypicture.com/pension-optimiser.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "My Pension Reclaim",
+     "url": "https://mypaypicture.com/pension-reclaim.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "My Pension Top-Up",
+     "url": "https://mypaypicture.com/pension-topup.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "name": "My Rent or Buy",
+     "url": "https://mypaypicture.com/rent-or-buy.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "name": "My Property Decision",
+     "url": "https://mypaypicture.com/property-decision.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "name": "My Family & Benefits",
+     "url": "https://mypaypicture.com/family-benefits.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "name": "My Self Assessment",
+     "url": "https://mypaypicture.com/self-assessment.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "name": "My Pay Director",
+     "url": "https://mypaypicture.com/pay-director.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 10,
+     "name": "My Retirement Helper",
+     "url": "https://mypaypicture.com/retirement-helper.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 11,
+     "name": "My Inheritance Tax",
+     "url": "https://mypaypicture.com/inheritance-tax.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 12,
+     "name": "My Pulse",
+     "url": "https://mypaypicture.com/retirement-tracker.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Are the MyPayPicture calculators free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Every calculator is free to use with no signup, no account and no limit on use. An optional PDF report is available for £4.99 if you want a documented breakdown to take to an accountant or adviser."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you store my financial information?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. All calculations run in your browser and your figures are never sent to a server or stored. Closing the tab discards everything."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is this financial advice?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. MyPayPicture provides general information and illustrative calculations, not regulated financial advice. Nothing here recommends a specific product or provider. For personal recommendations, consult an FCA-regulated adviser."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which tax year do the calculators use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The calculators use 2025/26 UK rates and allowances, with 2026/27 figures where already confirmed, such as the State Pension. Assumptions and sources are shown within each tool."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -627,7 +840,7 @@
       </a>
     </div>
   </div>
-  <div class="disclaimer-badge">Not financial advice</div>
+  <div style="display:flex;align-items:center;gap:1rem;"><a href="guides.html" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.82rem;font-weight:700;">Guides</a><div class="disclaimer-badge">Not financial advice</div></div>
 </header>
 
 <div class="hero">
@@ -637,10 +850,11 @@
       <h1>Know where you<br><em>actually stand.</em></h1>
       <p>Twelve free tools for pensions, property, tax and retirement. Answer a few questions, get a straight answer. No jargon, no signup, no selling.</p>
       <a class="hero-cta" href="#tools">Start here &mdash; select the tool for you <span class="arrow">&#9662;</span></a>
+      <p class="hero-season">New year, new tax year in April. Two minutes now beats a scramble later.</p>
       <div class="hero-trust">
     <span><span class="tick">&#10003;</span> Free, no signup</span>
-    <span><span class="tick">&#10003;</span> Nothing stored</span>
-    <span><span class="tick">&#10003;</span> 2025/26 rates</span>
+    <span><span class="tick">&#10003;</span> Nothing leaves your device</span>
+    <span><span class="tick">&#10003;</span> 2026/27 rates</span>
   </div>
     </div>
     <div class="hero-visual">
@@ -696,6 +910,27 @@
 <div class="container">
 
   <div id="tools"></div>
+  <div class="intent">
+    <div class="intent-q">What brought you here?</div>
+    <div class="intent-grid">
+      <a class="intent-card" href="self-assessment.html">
+        <span class="intent-ico">&#128203;</span>
+        <span class="intent-txt">I need to file a tax return by 31 January</span>
+        <span class="intent-go">Start &#8594;</span>
+      </a>
+      <a class="intent-card" href="pension-reclaim.html">
+        <span class="intent-ico">&#128176;</span>
+        <span class="intent-txt">I got a bonus and lost a chunk to tax</span>
+        <span class="intent-go">Start &#8594;</span>
+      </a>
+      <a class="intent-card" href="financial-plan.html">
+        <span class="intent-ico">&#129517;</span>
+        <span class="intent-txt">I want to know if I&rsquo;m on track to retire</span>
+        <span class="intent-go">Start &#8594;</span>
+      </a>
+    </div>
+    <div class="intent-or">or browse all twelve tools</div>
+  </div>
   <div class="suite-label">Choose your tool</div>
 
   <div class="tabs-wrap"><div class="user-tabs">
@@ -713,6 +948,9 @@
     </div>
     <div class="user-tab" id="utab_retirement" onclick="switchTab('retirement')">
       <span class="tab-emoji">&#127749;</span><span>Retirement</span>
+    </div>
+    <div class="user-tab" id="utab_taxreturn" onclick="switchTab('taxreturn')">
+      <span class="tab-emoji">&#128203;</span><span>Tax Return</span>
     </div>
   </div></div>
 
@@ -834,6 +1072,34 @@
   </div>
 
   <!-- RETIREMENT -->
+  <div class="tab-panel" id="tpanel_taxreturn">
+    <div class="group-grid-2">
+      <a class="tool-card c-sa" href="self-assessment.html">
+        <span class="tool-icon">&#128203;</span>
+        <div class="tool-name">My Self Assessment</div>
+        <p class="tool-tagline">Do you need to file for 2025/26? A straight yes or no, an estimate of what you owe, and the deadlines that still matter.</p>
+        <div class="tool-cta">Open My Self Assessment <span class="cta-arrow">&#8594;</span></div>
+      </a>
+      <a class="tool-card c-taxpot" href="tax-pot.html">
+        <span class="tool-icon">&#128180;</span>
+        <div class="tool-name">My Tax Pot</div>
+        <p class="tool-tagline">Self-employed? Find out exactly what HMRC will want &mdash; before they ask.</p>
+        <div class="tool-cta">Open MyTaxPot <span class="cta-arrow">&#8594;</span></div>
+      </a>
+      <a class="tool-card c-gold" href="pension-reclaim.html">
+        <span class="tool-icon">&#128176;</span>
+        <div class="tool-name">My Pension Reclaim</div>
+        <p class="tool-tagline">Claiming higher-rate pension relief is one of the most common reasons to file. See what you can get back.</p>
+        <div class="tool-cta">Open My Pension Reclaim <span class="cta-arrow">&#8594;</span></div>
+      </a>
+      <a class="tool-card c-amber" href="pension-topup.html">
+        <span class="tool-icon">&#10133;</span>
+        <div class="tool-name">My Pension Top-Up</div>
+        <p class="tool-tagline">Made an extra pension contribution outside payroll? Claim your full tax relief back.</p>
+        <div class="tool-cta">Open My Pension Top-Up <span class="cta-arrow">&#8594;</span></div>
+      </a>
+    </div>
+  </div>
   <div class="tab-panel" id="tpanel_retirement">
     <div class="group-grid-2">
       <a class="tool-card c-prop" href="retirement-tracker.html" style="--ac: #2d8a4e; --ac-pale: #e8f5ec;">
@@ -902,7 +1168,7 @@
 <footer>
   <div class="footer-inner">
     <div class="footer-logo">MyPay<em>Picture</em></div>
-    <p class="footer-text">Illustrative scenarios only &mdash; not financial, tax or legal advice. Always consult a qualified adviser before making decisions. No data is stored. &copy; MyPayPicture 2025.</p>
+    <p class="footer-text">Illustrative scenarios only &mdash; not financial, tax or legal advice. Always consult a qualified adviser before making decisions. Nothing you enter leaves your device. &copy; MyPayPicture 2026.</p>
   </div>
 </footer>
 
@@ -911,7 +1177,7 @@
 
   // TABS
   function switchTab(tab) {
-    ['buy_home','family','pension','business','retirement'].forEach(function(t) {
+    ['buy_home','family','pension','business','retirement','taxreturn'].forEach(function(t) {
       document.getElementById('utab_' + t).classList.toggle('active', t === tab);
       document.getElementById('tpanel_' + t).classList.toggle('active', t === tab);
     });
@@ -920,7 +1186,7 @@
 
   // CHAT
   const WORKER_URL = 'https://mypaypicture-api.proud-truth-9c88.workers.dev';
-  const SYS_PROMPT = 'You are a helpful UK personal finance assistant for MyPayPicture, a suite of tools helping people understand their pay, pension, and benefits. Help users find the right tool and answer general UK personal finance questions.\n\nTools: My Pension Optimiser (salary sacrifice, contributions), My Pension Reclaim (missed salary sacrifice on bonuses), My Pension Top-Up (AVCs and tax relief), MyFamily&Benefits (Child Benefit and Tax-Free Childcare), My Retirement Helper (State Pension, drawdown, sustainability), My Inheritance Tax (estate value, inheritance tax estimate, ways to reduce it), My Financial Plan (holistic where-do-I-stand check: retirement projection, benchmarks, prioritised action plan), My Pulse (monthly retirement tracker: pension, ISA, home equity progress with calm verdicts), My Pay Director (salary vs dividends for limited company directors).\n\nRules:\n- UK English, 2024/25 rates\n- General information only, not personalised financial advice\n- When recommending a tool, always use its exact name: My Pension Optimiser, My Pension Reclaim, My Pension Top-Up, My Retirement Helper, My Inheritance Tax, My Pay Director\n- Direct users to the right tool\n- Warm, clear, approachable tone';
+  const SYS_PROMPT = 'You are a helpful UK personal finance assistant for MyPayPicture, a suite of tools helping people understand their pay, pension, and benefits. Help users find the right tool and answer general UK personal finance questions.\n\nTools: My Pension Optimiser (salary sacrifice, contributions), My Pension Reclaim (missed salary sacrifice on bonuses), My Pension Top-Up (AVCs and tax relief), MyFamily&Benefits (Child Benefit and Tax-Free Childcare), My Retirement Helper (State Pension, drawdown, sustainability), My Inheritance Tax (estate value, inheritance tax estimate, ways to reduce it), My Financial Plan (holistic where-do-I-stand check: retirement projection, benchmarks, prioritised action plan), My Pulse (monthly retirement tracker: pension, ISA, home equity progress with calm verdicts), My Pay Director (salary vs dividends for limited company directors), My Self Assessment (do you need to file, what you owe, deadlines for the 2025/26 return due 31 January 2027), My Rent or Buy (rent vs buy comparison), My Property Decision (buy-to-let personally vs through a company), My Tax Pot (what to set aside if self-employed).\n\nRules:\n- UK English, 2026/27 rates; the Self Assessment return due 31 January 2027 covers the 2025/26 tax year\n- General information only, not personalised financial advice\n- When recommending a tool, always use its exact name: My Pension Optimiser, My Pension Reclaim, My Pension Top-Up, My Retirement Helper, My Inheritance Tax, My Pay Director, My Self Assessment, My Financial Plan, My Pulse, My Rent or Buy, My Property Decision, My Tax Pot\n- Direct users to the right tool\n- Warm, clear, approachable tone';
 
   let chatHist = [], chatBusy = false;
 
@@ -1007,6 +1273,51 @@
         .catch(function(err) { console.log('SW registration failed:', err); });
     });
   }
+</script>
+<script data-cfasync="false">
+/* Money field guards (shared).
+   1. A focused type="number" input changes value on scroll in most browsers,
+      which silently corrupts a figure the user has already entered.
+   2. A mistyped extra zero otherwise produces a confident, well-formatted,
+      wrong answer. Fields carrying data-sane-max get an inline sanity note. */
+(function(){
+  function isNum(el){ return el && el.tagName === 'INPUT' && el.type === 'number'; }
+
+  document.addEventListener('wheel', function(e){
+    if (isNum(document.activeElement) && document.activeElement === e.target) {
+      document.activeElement.blur();
+    }
+  }, { passive: true });
+
+  function noteFor(el){
+    var id = el.id + '__sane';
+    var n = document.getElementById(id);
+    if (!n) {
+      n = document.createElement('p');
+      n.id = id;
+      n.className = 'sanity-note';
+      n.setAttribute('role','status');
+      (el.closest('.field-group') || el.parentNode).appendChild(n);
+    }
+    return n;
+  }
+  function checkSanity(el){
+    var max = parseFloat(el.getAttribute('data-sane-max'));
+    if (!max) return;
+    var v = parseFloat(el.value);
+    var n = noteFor(el);
+    if (!isNaN(v) && v > max) {
+      n.textContent = el.getAttribute('data-sane-msg') ||
+        'That looks unusually high \u2014 check you have not added a zero.';
+      n.classList.add('show');
+    } else {
+      n.classList.remove('show');
+    }
+  }
+  document.addEventListener('input', function(e){
+    if (isNum(e.target) && e.target.hasAttribute('data-sane-max')) checkSanity(e.target);
+  });
+})();
 </script>
 </body>
 </html>
