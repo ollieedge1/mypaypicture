@@ -100,6 +100,13 @@
 <link rel="canonical" href="https://mypaypicture.com/pension-topup.html">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,700&display=swap" rel="stylesheet">
 <style>
+  .sanity-note {
+    display:none; margin-top:0.4rem; font-size:0.76rem; line-height:1.45;
+    color:#92400e; background:#fffbeb; border:1px solid #fde68a;
+    border-radius:8px; padding:0.45rem 0.6rem;
+  }
+  .sanity-note.show { display:block; }
+
   :root {
     --ink:         #2e1500;
     --ink-mid:     #3d1e00;
@@ -717,7 +724,7 @@
       <h1>Claim the relief<br><em>you're owed.</em></h1>
       <p>Paid into a pension outside payroll? Basic rate is claimed automatically, but higher-rate relief isn't. Here's what to claim.</p>
       <a class="hero-cta" href="#start">Start here &mdash; the calculator is free <span class="arrow">&#9662;</span></a>
-      <div class="hero-trust"><span><span class="tick" style="color:var(--sky)">&#10003;</span> Free, no signup</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> Nothing stored</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> 2026/27 rates</span></div>
+      <div class="hero-trust"><span><span class="tick" style="color:var(--sky)">&#10003;</span> Free, no signup</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> Nothing leaves your device</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> 2026/27 rates</span></div>
     </div>
     <div class="hero-visual">
       <div class="hero-visual-frame">
@@ -763,7 +770,7 @@
       <label>Annual gross salary</label>
       <div class="input-wrap">
         <span class="input-prefix">£</span>
-        <input type="number" id="salary" placeholder="e.g. 55000" min="0">
+        <input inputmode="decimal" type="number" id="salary" placeholder="e.g. 55000" min="0">
       </div>
       <p class="hint">Your total employment income before tax. Used to determine your tax band and how much relief you can claim.</p>
     </div>
@@ -772,7 +779,7 @@
       <label>Amount you want to contribute (from your net pay)</label>
       <div class="input-wrap">
         <span class="input-prefix">£</span>
-        <input type="number" id="contribution" placeholder="e.g. 2000" min="0">
+        <input inputmode="decimal" type="number" id="contribution" placeholder="e.g. 2000" min="0">
       </div>
       <p class="hint">The amount you'll actually transfer from your bank account. Your pension provider will automatically add 20% basic rate relief on top.</p>
     </div>
@@ -781,7 +788,7 @@
       <label>Do you already have pension contributions this tax year?</label>
       <div class="input-wrap">
         <span class="input-prefix">£</span>
-        <input type="number" id="existingContribs" placeholder="e.g. 5000" min="0">
+        <input inputmode="decimal" type="number" id="existingContribs" placeholder="e.g. 5000" min="0">
       </div>
       <p class="hint">Include employer contributions too. Used to check your annual allowance headroom. Leave blank if unsure.</p>
     </div>
@@ -907,7 +914,7 @@
 
       <div class="alert-box warning" style="margin-top:0.5rem;">
         <h4>Key deadlines</h4>
-        <p>Register by <strong>5 October 2025</strong> for the 2024/25 tax year. File online by <strong>31 January 2026</strong>.</p>
+        <p>Which dates apply depends on the tax year your contribution fell in.<br><br><strong>Contribution in 2025/26</strong> (6 April 2025 &ndash; 5 April 2026): file online by <strong>31 January 2027</strong>. Registration closed on 5 October 2026, so register now if you have not.<br><br><strong>Contribution in 2026/27</strong> (from 6 April 2026): register by <strong>5 October 2027</strong>, file by <strong>31 January 2028</strong>.<br><br>You have four years from the end of the tax year to claim.</p>
       </div>
     </div>
 
@@ -1037,7 +1044,7 @@
     if (r.isHigher) {
       higherBox.style.display = 'block';
       document.getElementById('higherRateText').textContent =
-        `You can claim an additional ${fmt(r.extraRelief)} in tax relief via Self Assessment. This isn't paid automatically — you need to register and file a return. Step 4 walks you through exactly how to do this.`;
+        `HMRC is holding ${fmt(r.extraRelief)} of higher-rate relief that is already yours. It is not paid automatically — you claim it through Self Assessment, and you have four years from the end of the tax year to do it. Step 4 walks you through exactly how.`;
     } else {
       higherBox.style.display = 'none';
     }
@@ -1141,7 +1148,7 @@
 
   // ── MYPAYPICTURE CHAT ─────────────────────────────────────────────────────
   const WORKER_URL = 'https://mypaypicture-api.proud-truth-9c88.workers.dev';
-  const SYS_PROMPT = 'You are a helpful UK personal finance assistant embedded in MyPayPicture\'s Pension Top-Up tool. This tool helps people make Additional Voluntary Contributions from net pay and claim tax relief.\n\nKey topics: AVCs, relief at source, SIPP vs employer scheme, basic rate relief auto-claimed, higher rate relief via Self Assessment, annual allowance 60000, carry forward, tax-free cash 25 percent capped at 268275.\n\nRules:\n- UK English, 2024/25 rates\n- General information only, not personalised advice\n- Remind users to verify with HMRC or a financial adviser\n- Plain English, warm tone';
+  const SYS_PROMPT = 'You are a helpful UK personal finance assistant embedded in MyPayPicture\'s Pension Top-Up tool. This tool helps people make Additional Voluntary Contributions from net pay and claim tax relief.\n\nKey topics: AVCs, relief at source, SIPP vs employer scheme, basic rate relief auto-claimed, higher rate relief via Self Assessment, annual allowance 60000, carry forward, tax-free cash 25 percent capped at 268275.\n\nRules:\n- UK English, 2026/27 rates\n- General information only, not personalised advice\n- Remind users to verify with HMRC or a financial adviser\n- Plain English, warm tone';
   let chatHist = [];
   let chatBusy = false;
 
@@ -1362,7 +1369,7 @@
       var ph = doc.internal.pageSize.height;
       doc.setFillColor(...light); doc.rect(0,ph-18,210,18,'F');
       doc.setFont('helvetica','italic'); doc.setFontSize(7); doc.setTextColor(120,120,140);
-      doc.text('Illustrative only \u2014 not financial advice. Based on 2024/25 UK tax rates. Speak to a qualified financial adviser before making changes.', 14, ph-10);
+      doc.text('Illustrative only \u2014 not financial advice. Based on 2026/27 UK tax rates. Speak to a qualified financial adviser before making changes.', 14, ph-10);
       doc.text('mypaypicture.com', 196, ph-4, {align:'right'});
 
       doc.save('MyPayPicture-My Pension Top-Up-Report.pdf');
@@ -1410,9 +1417,54 @@
 <footer style="background:#314855; padding:2.5rem; border-top:3px solid #ffdb00; margin-top:2rem;">
   <div style="max-width:920px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
     <div style="font-family:'Nunito', sans-serif; font-size:1.3rem; color:white; font-weight:800;">MyPay<em style="font-style:italic; color:#ffdb00;">Picture</em></div>
-    <p style="color:rgba(255,255,255,0.3); font-size:0.78rem; max-width:520px; line-height:1.6; margin:0;">Illustrative scenarios only &mdash; not financial, tax or legal advice. Always consult a qualified adviser before making decisions. No data is stored. &copy; MyPayPicture 2025.</p>
+    <p style="color:rgba(255,255,255,0.3); font-size:0.78rem; max-width:520px; line-height:1.6; margin:0;">Illustrative scenarios only &mdash; not financial, tax or legal advice. Always consult a qualified adviser before making decisions. Nothing you enter leaves your device. &copy; MyPayPicture 2026.</p>
   </div>
 </footer>
 <!-- /canonical footer -->
+<script data-cfasync="false">
+/* Money field guards (shared).
+   1. A focused type="number" input changes value on scroll in most browsers,
+      which silently corrupts a figure the user has already entered.
+   2. A mistyped extra zero otherwise produces a confident, well-formatted,
+      wrong answer. Fields carrying data-sane-max get an inline sanity note. */
+(function(){
+  function isNum(el){ return el && el.tagName === 'INPUT' && el.type === 'number'; }
+
+  document.addEventListener('wheel', function(e){
+    if (isNum(document.activeElement) && document.activeElement === e.target) {
+      document.activeElement.blur();
+    }
+  }, { passive: true });
+
+  function noteFor(el){
+    var id = el.id + '__sane';
+    var n = document.getElementById(id);
+    if (!n) {
+      n = document.createElement('p');
+      n.id = id;
+      n.className = 'sanity-note';
+      n.setAttribute('role','status');
+      (el.closest('.field-group') || el.parentNode).appendChild(n);
+    }
+    return n;
+  }
+  function checkSanity(el){
+    var max = parseFloat(el.getAttribute('data-sane-max'));
+    if (!max) return;
+    var v = parseFloat(el.value);
+    var n = noteFor(el);
+    if (!isNaN(v) && v > max) {
+      n.textContent = el.getAttribute('data-sane-msg') ||
+        'That looks unusually high \u2014 check you have not added a zero.';
+      n.classList.add('show');
+    } else {
+      n.classList.remove('show');
+    }
+  }
+  document.addEventListener('input', function(e){
+    if (isNum(e.target) && e.target.hasAttribute('data-sane-max')) checkSanity(e.target);
+  });
+})();
+</script>
 </body>
 </html>

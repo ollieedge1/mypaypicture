@@ -3,9 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Pulse — Am I on track? — MyPayPicture</title>
+<title>Monthly Pension Tracker | My Pulse</title>
+
+<meta name="keywords" content="pension tracker app, retirement tracker UK">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyPayPicture">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://mypaypicture.com/retirement-tracker.html">
+<meta property="og:title" content="Monthly Pension Tracker | My Pulse">
+<meta property="og:description" content="Set up once, check in monthly. Track your pension, ISA and home equity in one calm view that tells you whether you are on track for retirement.">
+<meta property="og:image" content="https://mypaypicture.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Monthly Pension Tracker | My Pulse">
+<meta name="twitter:description" content="Set up once, check in monthly. Track your pension, ISA and home equity in one calm view that tells you whether you are on track for retirement.">
+<meta name="twitter:image" content="https://mypaypicture.com/og-image.png">
 <link rel="canonical" href="https://mypaypicture.com/retirement-tracker.html">
-<meta name="description" content="Set up once, check in monthly. Track your pension, ISA, and home equity in one calm view. Guidance, not advice.">
+<meta name="description" content="Set up once, check in monthly. Track your pension, ISA and home equity in one calm view that tells you whether you are on track for retirement.">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XY51DX80VL"></script>
 <script>
@@ -18,6 +32,50 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,700&display=swap" rel="stylesheet">
 <style>
+  /* V2: the record, named */
+  .record-line {
+    display:none; margin-top:0.9rem; font-size:0.8rem;
+    color:var(--ink-soft,#5a7282); font-weight:600;
+  }
+
+  /* M3: one open commitment */
+  .commit-setup { margin-top:1.75rem; text-align:left; }
+  .commit-setup label {
+    display:block; font-size:0.85rem; font-weight:700;
+    margin-bottom:0.5rem; color:var(--ink,#314855);
+  }
+  .commit-setup label span { font-weight:400; color:var(--ink-soft,#5a7282); }
+  .commit-setup input {
+    width:100%; box-sizing:border-box; font-family:inherit; font-size:0.9rem;
+    padding:0.7rem 0.85rem; border:1.5px solid var(--border,#e2e8f0);
+    border-radius:10px; background:#fff; color:var(--ink,#314855);
+  }
+  .commit-setup input:focus { outline:none; border-color:var(--accent,#2d8a4e); }
+  .commit-line {
+    display:none; align-items:center; justify-content:center;
+    flex-wrap:wrap; gap:0.5rem;
+    margin:1.1rem auto 0; max-width:460px;
+    padding:0.7rem 0.9rem; border-radius:12px;
+    background:rgba(0,0,0,0.035); font-size:0.82rem; line-height:1.45;
+  }
+  .commit-lbl { font-weight:800; color:var(--ink,#314855); }
+  .commit-txt { color:var(--ink-soft,#5a7282); }
+  .commit-btns { display:flex; gap:0.4rem; margin-left:auto; }
+  .commit-btn {
+    font-family:inherit; font-size:0.74rem; font-weight:700; cursor:pointer;
+    padding:0.3rem 0.65rem; border-radius:999px;
+    border:1px solid var(--border,#e2e8f0); background:#fff; color:var(--ink-soft,#5a7282);
+  }
+  .commit-btn.done { border-color:var(--accent,#2d8a4e); color:var(--accent,#2d8a4e); }
+  .commit-btn:hover { background:rgba(0,0,0,0.04); }
+
+  .sanity-note {
+    display:none; margin-top:0.4rem; font-size:0.76rem; line-height:1.45;
+    color:#92400e; background:#fffbeb; border:1px solid #fde68a;
+    border-radius:8px; padding:0.45rem 0.6rem;
+  }
+  .sanity-note.show { display:block; }
+
   :root {
     --ink: #1a2e1a; --ink-soft: #4a6a4a; --ink-muted: #7a957a;
     --accent: #2d8a4e; --accent-pale: #e8f5ec; --accent-warm: #f0f7e8;
@@ -242,6 +300,79 @@
   }
 
 </style>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mypaypicture.com/retirement-tracker.html#app",
+   "name": "My Pulse",
+   "url": "https://mypaypicture.com/retirement-tracker.html",
+   "description": "Track your pension, ISA and home equity monthly against a retirement target.",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP"
+   },
+   "publisher": {
+    "@id": "https://mypaypicture.com/#org"
+   },
+   "audience": {
+    "@type": "Audience",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "United Kingdom"
+    }
+   },
+   "inLanguage": "en-GB"
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://mypaypicture.com/#org",
+   "name": "MyPayPicture",
+   "url": "https://mypaypicture.com/",
+   "description": "Free, independent UK personal finance calculators.",
+   "email": "hello@mypaypicture.com"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "MyPayPicture",
+     "item": "https://mypaypicture.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "My Pulse",
+     "item": "https://mypaypicture.com/retirement-tracker.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mypaypicture.com/retirement-tracker.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How often should I check my pension?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Once a month is plenty. Checking more often exposes you to short-term market noise that has little bearing on a decades-long horizon. A monthly check-in is frequent enough to catch real changes without encouraging reactive decisions."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -274,7 +405,7 @@
       <h1>Am I still<br><em>on track?</em></h1>
       <p>Set up once. Check in monthly. Track your pension, ISA and home equity in one calm view that tells you if everything is alright.</p>
       <a class="hero-cta" href="#start">Start here &mdash; the calculator is free <span class="arrow">&#9662;</span></a>
-      <div class="hero-trust"><span><span class="tick" style="color:var(--sky)">&#10003;</span> Free, no signup</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> Saved in your browser</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> 2025/26 rates</span></div>
+      <div class="hero-trust"><span><span class="tick" style="color:var(--sky)">&#10003;</span> Free, no signup</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> Saved in your browser</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> 2026/27 rates</span></div>
     </div>
     <div class="hero-visual">
       <div class="hero-visual-frame">
@@ -395,6 +526,10 @@
         </div>
       </div>
 
+      <div class="commit-setup">
+        <label for="commitInput">One thing you&rsquo;ll do before your next check-in <span>(optional)</span></label>
+        <input type="text" id="commitInput" maxlength="140" placeholder="Increase my contribution by &pound;50 a month">
+      </div>
       <button class="btn btn-go" style="margin-top:1.5rem;" onclick="saveSetup()">Show me where I stand &#8594;</button>
       <div class="legal" style="margin-top:0.75rem;">Your data stays in your browser. Nothing is sent anywhere.</div>
     </div>
@@ -419,6 +554,8 @@
       </div>
       <h2 style="font-size:1.35rem; font-weight:800; margin-bottom:0.5rem; letter-spacing:-0.02em;" id="verdictTitle"></h2>
       <p style="font-size:0.9rem; color:var(--ink-soft); line-height:1.6; max-width:420px; margin:0 auto;" id="verdictBody"></p>
+      <div class="record-line" id="recordLine"></div>
+      <div class="commit-line" id="commitLine"></div>
     </div>
 
     <!-- Key numbers -->
@@ -460,7 +597,7 @@
     <!-- Footer -->
     <div style="text-align:center; padding:1.5rem 0 0;">
       <div class="legal" id="dashLegal"></div>
-      <button class="btn btn-danger" style="margin-top:1rem;" onclick="resetAll()">Reset everything</button>
+      <button class="btn btn-danger" style="margin-top:1rem;" onclick="confirmReset()">Reset everything</button>
     </div>
   </div>
 
@@ -486,7 +623,7 @@
 
 <script>
   // ── CONFIG ─────────────────────────────────────────────────────────────────
-  var SP = 11973, SP_AGE = 67, SWR = 0.04, LUMP_CAP = 268275;
+  var SP = 12547, SP_AGE = 67, SWR = 0.04, LUMP_CAP = 268275;
   var TRR = [{m:15000,r:0.80},{m:27500,r:0.70},{m:39300,r:0.67},{m:62800,r:0.60},{m:Infinity,r:0.50}];
 
   function trr(inc){ for(var i=0;i<TRR.length;i++) if(inc<=TRR[i].m) return TRR[i].r; return 0.5; }
@@ -618,14 +755,29 @@
   // ── SAVE / CHECK-IN ────────────────────────────────────────────────────────
   function saveSetup(){
     var p = readInputs(); p.savedAt = new Date().toISOString();
+    var ci = document.getElementById('commitInput');
+    if (ci && ci.value.trim()) p.commitment = ci.value.trim().slice(0, 140);
     profile = p;
     var r = compute(p);
     history = [{ date:p.savedAt, income:r.totalInc, ratio:r.ratio, pot:p.pot, nw:r.nw }];
     save(); showView('dash');
     gaEvent('tool_started',{tool:'MyPulse'});
   }
+
+  // One thing the person said they would do, in their own words, carried until
+  // they clear it. Capped at one so the dashboard never turns into a to-do list.
+  function commitDone(){
+    if (profile) { delete profile.commitment; save(); renderDash(); }
+    gaEvent('commitment_done',{tool:'MyPulse'});
+  }
+  function commitClear(){
+    if (profile) { delete profile.commitment; save(); renderDash(); }
+  }
   function doCheckIn(){
     var p = readInputs(); p.savedAt = new Date().toISOString();
+    // The commitment is not one of the inputs, so carry it across a check-in
+    // rather than letting readInputs() silently drop it.
+    if (profile && profile.commitment) p.commitment = profile.commitment;
     profile = p;
     var r = compute(p);
     history.push({ date:p.savedAt, income:r.totalInc, ratio:r.ratio, pot:p.pot, nw:r.nw });
@@ -633,6 +785,14 @@
     save(); editing=false; renderDash();
     gaEvent('tool_completed',{tool:'MyPulse'});
   }
+  function confirmReset(){
+    var n = history.length;
+    var msg = n > 1
+      ? 'This deletes your ' + n + ' check-ins and your profile.\n\nThey are stored only on this device and cannot be recovered.'
+      : 'This deletes your profile.\n\nIt is stored only on this device and cannot be recovered.';
+    if (window.confirm(msg)) resetAll();
+  }
+
   function resetAll(){ localStorage.removeItem('pulse-profile'); localStorage.removeItem('pulse-history'); profile=null; history=[]; hasHome=false; hasISA=false; growth=0.04; editing=false; showView('setup'); }
 
   // ── RENDER DASHBOARD ───────────────────────────────────────────────────────
@@ -651,6 +811,34 @@
     document.getElementById('verdictTitle').textContent = v.h;
     document.getElementById('verdictTitle').style.color = v.c;
     document.getElementById('verdictBody').textContent = v.b;
+
+    // V2: make the accumulated record visible, so it reads as something owned.
+    var rec = document.getElementById('recordLine');
+    if (rec) {
+      if (history.length > 1) {
+        var first = new Date(history[0].date);
+        var months = ['January','February','March','April','May','June','July',
+                      'August','September','October','November','December'];
+        rec.textContent = 'Your record: ' + history.length + ' check-ins since ' +
+                          months[first.getMonth()] + ' ' + first.getFullYear() + '.';
+        rec.style.display = 'block';
+      } else { rec.style.display = 'none'; }
+    }
+
+    // M3: the open commitment, if there is one.
+    var cl = document.getElementById('commitLine');
+    if (cl) {
+      if (profile.commitment) {
+        cl.innerHTML = '<span class="commit-lbl">You said you&rsquo;d:</span> ' +
+          '<span class="commit-txt"></span>' +
+          '<span class="commit-btns">' +
+            '<button type="button" class="commit-btn done" onclick="commitDone()">Done</button>' +
+            '<button type="button" class="commit-btn" onclick="commitClear()">Not yet</button>' +
+          '</span>';
+        cl.querySelector('.commit-txt').textContent = profile.commitment;
+        cl.style.display = 'flex';
+      } else { cl.style.display = 'none'; }
+    }
     // Calc panel
     var cp = '<div class="calc-panel"><h4>How this is calculated</h4>';
     cp += '<div class="calc-step"><strong>1. Pension projected forward</strong><br>Starting pot '+fmtK(profile.pot)+' + '+fmt(profile.contrib)+'/mo, at '+Math.round(profile.growth*100)+'% real growth, compounded monthly, for '+Math.round(r.yrs)+' years to age '+profile.retAge+'.<br>Projected pot: <strong>'+fmtK(r.pot)+'</strong></div>';
@@ -692,7 +880,7 @@
       document.getElementById('homeTiles').innerHTML = hh;
       var ha = '';
       if(profile.mortgage>0 && r.intNow>0) ha += '<div class="alert info">Of your '+fmt(profile.mortPay)+'/mo at '+(profile.mortRate).toFixed(1)+'%, about <strong style="color:var(--accent)">'+fmt(r.prinNow)+'</strong> builds equity and <strong style="color:var(--amber)">'+fmt(r.intNow)+'</strong> is interest right now.</div>';
-      if(!r.mortFree) ha += '<div class="alert warn"><strong>Heads up</strong>Your mortgage runs past your target retirement age. PLSA benchmarks assume mortgage-free retirement. Consider modest overpayments or shortening the term at your next remortgage.</div>';
+      if(!r.mortFree) ha += '<div class="alert warn"><strong>Heads up</strong>Your mortgage runs past your target retirement age. Retirement Living Standards benchmarks assume mortgage-free retirement. Consider modest overpayments or shortening the term at your next remortgage.</div>';
       document.getElementById('homeAlerts').innerHTML = ha;
     }
     // Change
@@ -745,7 +933,7 @@
       ca.innerHTML = '<div style="text-align:center; padding:0.5rem 0;"><button class="btn btn-soft" style="max-width:280px; margin:0 auto;" onclick="startEdit()">Update my numbers</button><div style="font-size:0.72rem; color:var(--ink-muted); margin-top:0.5rem;">Last updated '+(days===0?'today':days===1?'yesterday':days+' days ago')+'</div></div>';
     }
     // Legal
-    document.getElementById('dashLegal').textContent = 'Guidance, not financial advice. Projections use '+Math.round(profile.growth*100)+'% real growth, 4% sustainable withdrawal, and full State Pension (\u00a311,973/yr). Target based on Pensions Commission replacement rates. Capital is at risk. See an FCA-regulated adviser for personal recommendations.';
+    document.getElementById('dashLegal').textContent = 'Guidance, not financial advice. Projections use '+Math.round(profile.growth*100)+'% real growth, 4% sustainable withdrawal, and full State Pension (\u00a312,547/yr). Target based on Pensions Commission replacement rates. Capital is at risk. See an FCA-regulated adviser for personal recommendations.';
   }
 
   function startEdit(){
@@ -835,10 +1023,55 @@
 <footer style="background:#314855; padding:2.5rem; border-top:3px solid #ffdb00; margin-top:2rem;">
   <div style="max-width:920px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
     <div style="font-family:'Nunito', sans-serif; font-size:1.3rem; color:white; font-weight:800;">MyPay<em style="font-style:italic; color:#ffdb00;">Picture</em></div>
-    <p style="color:rgba(255,255,255,0.3); font-size:0.78rem; max-width:520px; line-height:1.6; margin:0;">Illustrative scenarios only &mdash; not financial, tax or legal advice. Always consult a qualified adviser before making decisions. No data is stored on our servers. &copy; MyPayPicture 2025.</p>
+    <p style="color:rgba(255,255,255,0.3); font-size:0.78rem; max-width:520px; line-height:1.6; margin:0;">Illustrative scenarios only &mdash; not financial, tax or legal advice. Always consult a qualified adviser before making decisions. No data is stored on our servers. &copy; MyPayPicture 2026.</p>
   </div>
 </footer>
 <!-- /canonical footer -->
 
+<script data-cfasync="false">
+/* Money field guards (shared).
+   1. A focused type="number" input changes value on scroll in most browsers,
+      which silently corrupts a figure the user has already entered.
+   2. A mistyped extra zero otherwise produces a confident, well-formatted,
+      wrong answer. Fields carrying data-sane-max get an inline sanity note. */
+(function(){
+  function isNum(el){ return el && el.tagName === 'INPUT' && el.type === 'number'; }
+
+  document.addEventListener('wheel', function(e){
+    if (isNum(document.activeElement) && document.activeElement === e.target) {
+      document.activeElement.blur();
+    }
+  }, { passive: true });
+
+  function noteFor(el){
+    var id = el.id + '__sane';
+    var n = document.getElementById(id);
+    if (!n) {
+      n = document.createElement('p');
+      n.id = id;
+      n.className = 'sanity-note';
+      n.setAttribute('role','status');
+      (el.closest('.field-group') || el.parentNode).appendChild(n);
+    }
+    return n;
+  }
+  function checkSanity(el){
+    var max = parseFloat(el.getAttribute('data-sane-max'));
+    if (!max) return;
+    var v = parseFloat(el.value);
+    var n = noteFor(el);
+    if (!isNaN(v) && v > max) {
+      n.textContent = el.getAttribute('data-sane-msg') ||
+        'That looks unusually high \u2014 check you have not added a zero.';
+      n.classList.add('show');
+    } else {
+      n.classList.remove('show');
+    }
+  }
+  document.addEventListener('input', function(e){
+    if (isNum(e.target) && e.target.hasAttribute('data-sane-max')) checkSanity(e.target);
+  });
+})();
+</script>
 </body>
 </html>

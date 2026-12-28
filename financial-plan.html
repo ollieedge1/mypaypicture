@@ -3,12 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Financial Plan — Where do I stand? — MyPayPicture</title>
+<title>Am I Saving Enough? UK Financial Plan | My Financial Plan</title>
+
+<meta name="keywords" content="am I saving enough calculator, financial plan UK">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyPayPicture">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://mypaypicture.com/financial-plan.html">
+<meta property="og:title" content="Am I Saving Enough? UK Financial Plan | My Financial Plan">
+<meta property="og:description" content="One short profile gives you a benchmarked retirement projection, a home-buying readiness check and a prioritised plan of what to do next. Free UK tool.">
+<meta property="og:image" content="https://mypaypicture.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Am I Saving Enough? UK Financial Plan | My Financial Plan">
+<meta name="twitter:description" content="One short profile gives you a benchmarked retirement projection, a home-buying readiness check and a prioritised plan of what to do next. Free UK tool.">
+<meta name="twitter:image" content="https://mypaypicture.com/og-image.png">
 <link rel="canonical" href="https://mypaypicture.com/financial-plan.html">
-<meta name="description" content="Answer a few quick questions, see where you stand for retirement and a home purchase, and get a prioritised plain-English action plan. Guidance, not advice.">
+<meta name="description" content="One short profile gives you a benchmarked retirement projection, a home-buying readiness check and a prioritised plan of what to do next. Free UK tool.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,700&display=swap" rel="stylesheet">
 <style>
+  /* V3: reorder controls on the plan */
+  .plan-step { position: relative; }
+  .plan-move { display: flex; flex-direction: column; gap: 2px; margin-left: auto; padding-left: 0.5rem; }
+  .plan-arrow {
+    font-family: inherit; font-size: 0.72rem; line-height: 1; cursor: pointer;
+    width: 22px; height: 20px; padding: 0;
+    border: 1px solid var(--border, #e2e8f0); border-radius: 5px;
+    background: #fff; color: var(--slate-soft, #5a7282);
+  }
+  .plan-arrow:hover:not([disabled]) { background: rgba(0,0,0,0.05); color: var(--ink, #314855); }
+  .plan-arrow[disabled] { opacity: 0.3; cursor: default; }
+  .plan-check:focus-visible { outline: 2px solid var(--sky, #5cc3e8); outline-offset: 2px; }
+
+  .sanity-note {
+    display:none; margin-top:0.4rem; font-size:0.76rem; line-height:1.45;
+    color:#92400e; background:#fffbeb; border:1px solid #fde68a;
+    border-radius:8px; padding:0.45rem 0.6rem;
+  }
+  .sanity-note.show { display:block; }
+
   :root {
     --ink:        #314855;
     --ink-deep:   #22333d;
@@ -309,6 +343,79 @@
     if (typeof gtag !== 'undefined') gtag('event', name, params || {});
   }
 </script>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mypaypicture.com/financial-plan.html#app",
+   "name": "My Financial Plan",
+   "url": "https://mypaypicture.com/financial-plan.html",
+   "description": "Get a benchmarked retirement projection and a prioritised financial action plan.",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP"
+   },
+   "publisher": {
+    "@id": "https://mypaypicture.com/#org"
+   },
+   "audience": {
+    "@type": "Audience",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "United Kingdom"
+    }
+   },
+   "inLanguage": "en-GB"
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://mypaypicture.com/#org",
+   "name": "MyPayPicture",
+   "url": "https://mypaypicture.com/",
+   "description": "Free, independent UK personal finance calculators.",
+   "email": "hello@mypaypicture.com"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "MyPayPicture",
+     "item": "https://mypaypicture.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "My Financial Plan",
+     "item": "https://mypaypicture.com/financial-plan.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mypaypicture.com/financial-plan.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Am I saving enough for retirement?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A common benchmark is the Target Replacement Rate: the share of your pre-retirement income you need to maintain your standard of living. It ranges from around 80% for the lowest earners down to about 50% for the highest, because higher earners typically save a larger share of income and have lower fixed costs in retirement."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -402,7 +509,7 @@
       <h1>Where do I<br><em>actually stand?</em></h1>
       <p>One short profile. A benchmarked retirement projection, a home-buying read, and a prioritised plan of what to do next.</p>
       <a class="hero-cta" href="#start">Start here &mdash; the calculator is free <span class="arrow">&#9662;</span></a>
-      <div class="hero-trust"><span><span class="tick" style="color:var(--sky)">&#10003;</span> Free, no signup</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> Nothing stored</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> 2025/26 rates</span></div>
+      <div class="hero-trust"><span><span class="tick" style="color:var(--sky)">&#10003;</span> Free, no signup</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> Nothing leaves your device</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> 2026/27 rates</span></div>
     </div>
     <div class="hero-visual">
       <div class="hero-visual-frame">
@@ -646,11 +753,11 @@
     </div>
 
     <div class="bench-wrap">
-      <div class="bench-title">Cross-check: PLSA Retirement Living Standards <span style="font-weight:600; color:var(--slate-soft);">(single person, 2025/26)</span></div>
+      <div class="bench-title">Cross-check: Retirement Living Standards <span style="font-weight:600; color:var(--slate-soft);">(one-person household, 2026/27)</span></div>
       <div class="bench-bar" style="background: linear-gradient(to right, #fecaca 0%, #fecaca 24%, #fde68a 24%, #fde68a 58%, #bbf7d0 58%, #bbf7d0 80%, #86efac 80%, #86efac 100%);">
         <div class="bench-marker" id="benchMarker" style="left:0%"></div>
       </div>
-      <div class="bench-labels"><span>&pound;0</span><span>Min &pound;13,400</span><span>Moderate &pound;31,700</span><span>Comfortable &pound;43,900+</span></div>
+      <div class="bench-labels"><span>&pound;0</span><span>Min &pound;13,900</span><span>Moderate &pound;32,700</span><span>Comfortable &pound;45,400+</span></div>
       <div class="bench-you" id="benchYou"></div>
     </div>
 
@@ -699,7 +806,7 @@
   <!-- STEP 3: PLAN -->
   <div class="card" id="step3">
     <div class="card-title">Your prioritised plan</div>
-    <p class="card-subtitle">In order. Each step says why it&rsquo;s there. Tick things off as you do them &mdash; and take the whole thing to a regulated adviser for the execution details.</p>
+    <p class="card-subtitle">In our suggested order, but it&rsquo;s your plan &mdash; use the arrows to put it in the order that suits you, and tick things off as you do them. Your order and ticks are remembered on this device. Take the whole thing to a regulated adviser for the execution details.</p>
 
     <div id="planFlags"></div>
     <div id="planList"></div>
@@ -715,7 +822,7 @@
     </div>
 
     <p class="assumptions">
-      <strong>This is guidance, not regulated financial advice.</strong> Nothing here recommends a specific product, fund, or provider. Projections are illustrations in today&rsquo;s money using real (after-inflation) growth assumptions and a 4% sustainable-withdrawal rule of thumb &mdash; they are not guarantees, and capital invested is at risk. Figures use 2026/27 UK rates and allowances: State Pension &pound;11,973/yr, pension annual allowance &pound;60,000, lump-sum allowance &pound;268,275, personal allowance taper above &pound;100,000. Benchmarks: Target Replacement Rates from the Pensions Commission (2004), earnings bands uprated per PPI / Pensions UK adequacy modelling (2025), cross-checked with the approach in DWP&rsquo;s Analysis of Future Pension Incomes (2025); PLSA Retirement Living Standards (Loughborough University / Pensions UK, single person outside London, 2025/26), which assume mortgage-free homeownership. Home equity is counted in net worth but excluded from retirement income projections. Tax rules can change. Assumptions as of July 2026. For personal recommendations, consult an FCA-regulated adviser. No data is stored or transmitted &mdash; everything runs in your browser.
+      <strong>This is guidance, not regulated financial advice.</strong> Nothing here recommends a specific product, fund, or provider. Projections are illustrations in today&rsquo;s money using real (after-inflation) growth assumptions and a 4% sustainable-withdrawal rule of thumb &mdash; they are not guarantees, and capital invested is at risk. Figures use 2026/27 UK rates and allowances: State Pension &pound;12,547/yr, pension annual allowance &pound;60,000, lump-sum allowance &pound;268,275, personal allowance taper above &pound;100,000. Benchmarks: Target Replacement Rates from the Pensions Commission (2004), earnings bands uprated per PPI / Pensions UK adequacy modelling (2025), cross-checked with the approach in DWP&rsquo;s Analysis of Future Pension Incomes (2025); Retirement Living Standards (Loughborough University / Pensions UK, one-person household outside London, 2026/27), which assume mortgage-free homeownership. Home equity is counted in net worth but excluded from retirement income projections. Tax rules can change. Assumptions as of July 2026. For personal recommendations, consult an FCA-regulated adviser. No data is stored or transmitted &mdash; everything runs in your browser.
     </p>
 
     <div class="btn-row">
@@ -728,13 +835,13 @@
   // ── CONFIG (versioned figures — review each tax year) ─────────────────────
   var CFG = {
     asOf: 'July 2026',
-    statePension: 11973,
+    statePension: 12547,
     statePensionAge: 67,
     swr: 0.04,
     lumpCap: 268275,
-    // PLSA/Loughborough Retirement Living Standards, single person outside London, 2025/26
-    plsa: { min: 13400, mod: 31700, com: 43900 },
-    benchMax: 55000, // right edge of PLSA benchmark bar
+    // Pensions UK / Loughborough Retirement Living Standards, one-person household outside London, 2026/27
+    plsa: { min: 13900, mod: 32700, com: 45400 },
+    benchMax: 55000, // right edge of Pensions UK benchmark bar
     // Target Replacement Rates: Pensions Commission (2004), income-band-adjusted.
     // Thresholds uprated to current earnings terms per PPI / Pensions UK adequacy modelling (2025);
     // methodology cross-checked against DWP 'Analysis of Future Pension Incomes' (2025).
@@ -773,7 +880,24 @@
     surplus: '1000', buy: 'not', ftb: 'never', retage: '67', risk: 'mixed',
     growth: '0.04', ctrlret: '67', housing: 'rent'
   };
-  var doneSteps = {};
+  // V3: a plan you have reordered and ticked is one you are more likely to
+  // act on. Both live on this device only.
+  var PLAN_KEY = 'plan-progress';
+  var doneSteps = {}, planOrder = [];
+  (function loadPlan(){
+    try {
+      var raw = localStorage.getItem(PLAN_KEY);
+      if (raw) {
+        var s = JSON.parse(raw);
+        doneSteps = s.done || {};
+        planOrder = s.order || [];
+      }
+    } catch(e) { doneSteps = {}; planOrder = []; }
+  })();
+  function savePlan(){
+    try { localStorage.setItem(PLAN_KEY, JSON.stringify({ done: doneSteps, order: planOrder })); }
+    catch(e) {}
+  }
 
   var fmt = function(n) { return '\u00a3' + Math.round(n).toLocaleString('en-GB'); };
   var fmtK = function(n) {
@@ -900,7 +1024,7 @@
 
     document.getElementById('ctrlContribVal').textContent = fmt(d.ctrlContrib) + '/mo';
 
-    // Verdict — primary: Target Replacement Rate; cross-check: PLSA band
+    // Verdict — primary: Target Replacement Rate; cross-check: Retirement Living Standards band
     var hero = document.getElementById('verdictHero');
     hero.classList.remove('behind','short');
 
@@ -951,7 +1075,7 @@
     document.getElementById('trrMarker').style.left = trrLeft + '%';
     document.getElementById('trrYou').textContent = 'You: ' + Math.round(d.trrRatio * 100) + '% of your ' + Math.round(d.trr * 100) + '% target (' + fmt(d.targetIncome) + '/yr needed, ' + fmt(d.totalIncome) + '/yr projected)';
 
-    // PLSA cross-check bar
+    // Pensions UK cross-check bar
     var pct = Math.min(100, Math.max(0, (d.totalIncome / CFG.benchMax) * 100));
     document.getElementById('benchMarker').style.left = pct + '%';
     document.getElementById('benchYou').textContent = 'You: ' + fmt(d.totalIncome) + '/yr projected \u2014 the ' + plsaBand + ' standard';
@@ -970,7 +1094,7 @@
     document.getElementById('netCostNote').innerHTML = note;
 
     // Assumptions line
-    document.getElementById('dashAssumptions').innerHTML = '<strong>Assumptions & benchmarks (as of ' + CFG.asOf + '):</strong> figures in today\u2019s money; growth is real (after inflation); 4% sustainable withdrawal is a rule of thumb, not a guarantee; full new State Pension ' + fmt(CFG.statePension) + '/yr from ' + CFG.statePensionAge + ' (requires ~35 qualifying NI years); tax-free lump sum capped at ' + fmt(CFG.lumpCap) + '. <strong>Target Replacement Rate:</strong> Pensions Commission (2004) income-band-adjusted targets \u2014 80% for the lowest earners tapering to 50% for the highest \u2014 with earnings bands uprated to current terms per PPI / Pensions UK adequacy modelling (2025); the same dual TRR + PLSA approach used in DWP\u2019s Analysis of Future Pension Incomes (2025). Replacement is measured against your current gross income; DWP methodology uses average earnings from age 50, so treat this as indicative. <strong>PLSA bands:</strong> Retirement Living Standards, Loughborough University / Pensions UK, single person outside London, 2025/26 \u2014 note these assume you own your home mortgage-free. <strong>Home equity</strong> is included in your net worth but excluded from projected retirement income. Illustration only \u2014 not a promise of future returns.';
+    document.getElementById('dashAssumptions').innerHTML = '<strong>Assumptions & benchmarks (as of ' + CFG.asOf + '):</strong> figures in today\u2019s money; growth is real (after inflation); 4% sustainable withdrawal is a rule of thumb, not a guarantee; full new State Pension ' + fmt(CFG.statePension) + '/yr from ' + CFG.statePensionAge + ' (requires ~35 qualifying NI years); tax-free lump sum capped at ' + fmt(CFG.lumpCap) + '. <strong>Target Replacement Rate:</strong> Pensions Commission (2004) income-band-adjusted targets \u2014 80% for the lowest earners tapering to 50% for the highest \u2014 with earnings bands uprated to current terms per PPI / Pensions UK adequacy modelling (2025); the same dual TRR + Pensions UK approach used in DWP\u2019s Analysis of Future Pension Incomes (2025). Replacement is measured against your current gross income; DWP methodology uses average earnings from age 50, so treat this as indicative. <strong>Retirement Living Standards bands:</strong> Retirement Living Standards, Loughborough University / Pensions UK, one-person household outside London, 2026/27 \u2014 note these assume you own your home mortgage-free. <strong>Home equity</strong> is included in your net worth but excluded from projected retirement income. Illustration only \u2014 not a promise of future returns.';
 
     drawChart(d);
   }
@@ -1136,8 +1260,8 @@
     });
 
     if (cash >= 20000) flags.push({
-      type: 'info', title: 'Cash ISA limit change \u2014 April 2027',
-      body: 'The cash ISA allowance for under-65s is due to drop to \u00a312,000 from April 2027 (the overall \u00a320,000 ISA allowance stays). If you\u2019re holding a lot of cash, this coming tax year is the fuller window.'
+      type: 'info', title: 'Savings interest tax rises \u2014 April 2027',
+      body: 'From April 2027, tax on savings interest outside an ISA rises to 24%, 44% and 49% depending on your band. The cash ISA allowance stays at \u00a320,000 (the planned cut to \u00a312,000 was scrapped in the Autumn Budget 2026), so sheltering cash in an ISA matters more than it did.'
     });
 
     if (parseInt(P.retage) < 57) flags.push({
@@ -1158,20 +1282,50 @@
     });
     document.getElementById('planFlags').innerHTML = fh;
 
+    // Apply any order the user has set, keeping new steps at the end.
+    if (planOrder.length) {
+      var byId = {};
+      steps.forEach(function(s){ byId[s.id] = s; });
+      var ordered = [];
+      planOrder.forEach(function(id){ if (byId[id]) { ordered.push(byId[id]); delete byId[id]; } });
+      steps.forEach(function(s){ if (byId[s.id]) ordered.push(s); });
+      steps = ordered;
+    }
+    planSteps = steps;
+
     var h = '';
     steps.forEach(function(s, i) {
       var done = doneSteps[s.id] ? ' done' : '';
+      var first = i === 0 ? ' disabled' : '';
+      var last  = i === steps.length - 1 ? ' disabled' : '';
       h += '<div class="plan-step' + done + '" id="ps_' + s.id + '">' +
         '<div class="plan-num">' + (i+1) + '</div>' +
-        '<div class="plan-check" onclick="toggleDone(\'' + s.id + '\')">\u2713</div>' +
+        '<div class="plan-check" role="button" tabindex="0" onclick="toggleDone(\'' + s.id + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleDone(\'' + s.id + '\');}">\u2713</div>' +
         '<div class="plan-body"><div class="plan-title">' + s.title + '</div><div class="plan-why">' + s.why + '</div></div>' +
+        '<div class="plan-move">' +
+          '<button type="button" class="plan-arrow" aria-label="Move up"' + first + ' onclick="movePlan(\'' + s.id + '\',-1)">\u2191</button>' +
+          '<button type="button" class="plan-arrow" aria-label="Move down"' + last + ' onclick="movePlan(\'' + s.id + '\',1)">\u2193</button>' +
+        '</div>' +
       '</div>';
     });
     document.getElementById('planList').innerHTML = h;
   }
 
+  var planSteps = [];
+  function movePlan(id, dir) {
+    var i = planSteps.findIndex(function(s){ return s.id === id; });
+    var j = i + dir;
+    if (i < 0 || j < 0 || j >= planSteps.length) return;
+    var tmp = planSteps[i]; planSteps[i] = planSteps[j]; planSteps[j] = tmp;
+    planOrder = planSteps.map(function(s){ return s.id; });
+    savePlan();
+    renderPlan();
+    if (typeof gaEvent === 'function') gaEvent('plan_reordered', {tool:'MyFinancialPlan'});
+  }
+
   function toggleDone(id) {
     doneSteps[id] = !doneSteps[id];
+    savePlan();
     var el = document.getElementById('ps_' + id);
     if (el) el.classList.toggle('done', doneSteps[id]);
   }
@@ -1224,10 +1378,55 @@
 <footer style="background:#314855; padding:2.5rem; border-top:3px solid #ffdb00; margin-top:2rem;">
   <div style="max-width:920px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
     <div style="font-family:'Nunito', sans-serif; font-size:1.3rem; color:white; font-weight:800;">MyPay<em style="font-style:italic; color:#ffdb00;">Picture</em></div>
-    <p style="color:rgba(255,255,255,0.3); font-size:0.78rem; max-width:520px; line-height:1.6; margin:0;">Illustrative scenarios only &mdash; not financial, tax or legal advice. Always consult a qualified adviser before making decisions. No data is stored. &copy; MyPayPicture 2025.</p>
+    <p style="color:rgba(255,255,255,0.3); font-size:0.78rem; max-width:520px; line-height:1.6; margin:0;">Illustrative scenarios only &mdash; not financial, tax or legal advice. Always consult a qualified adviser before making decisions. Nothing you enter leaves your device. &copy; MyPayPicture 2026.</p>
   </div>
 </footer>
 <!-- /canonical footer -->
 
+<script data-cfasync="false">
+/* Money field guards (shared).
+   1. A focused type="number" input changes value on scroll in most browsers,
+      which silently corrupts a figure the user has already entered.
+   2. A mistyped extra zero otherwise produces a confident, well-formatted,
+      wrong answer. Fields carrying data-sane-max get an inline sanity note. */
+(function(){
+  function isNum(el){ return el && el.tagName === 'INPUT' && el.type === 'number'; }
+
+  document.addEventListener('wheel', function(e){
+    if (isNum(document.activeElement) && document.activeElement === e.target) {
+      document.activeElement.blur();
+    }
+  }, { passive: true });
+
+  function noteFor(el){
+    var id = el.id + '__sane';
+    var n = document.getElementById(id);
+    if (!n) {
+      n = document.createElement('p');
+      n.id = id;
+      n.className = 'sanity-note';
+      n.setAttribute('role','status');
+      (el.closest('.field-group') || el.parentNode).appendChild(n);
+    }
+    return n;
+  }
+  function checkSanity(el){
+    var max = parseFloat(el.getAttribute('data-sane-max'));
+    if (!max) return;
+    var v = parseFloat(el.value);
+    var n = noteFor(el);
+    if (!isNaN(v) && v > max) {
+      n.textContent = el.getAttribute('data-sane-msg') ||
+        'That looks unusually high \u2014 check you have not added a zero.';
+      n.classList.add('show');
+    } else {
+      n.classList.remove('show');
+    }
+  }
+  document.addEventListener('input', function(e){
+    if (isNum(e.target) && e.target.hasAttribute('data-sane-max')) checkSanity(e.target);
+  });
+})();
+</script>
 </body>
 </html>

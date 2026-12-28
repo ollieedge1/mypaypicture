@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XY51DX80VL">  live();
-</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XY51DX80VL"></script>
 <script data-cfasync="false">
   function toggleSwitcher(e) {
     e.stopPropagation();
@@ -82,10 +81,32 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
-<title>My Pension Reclaim — MyPayPicture</title>
+<title>Bonus Tax Reclaim Calculator UK | My Pension Reclaim</title>
+<meta name="description" content="Paid too much tax on your bonus? If payroll closed before you could use salary sacrifice, you may reclaim thousands via a pension contribution. Free UK calculator.">
+
+<meta name="keywords" content="bonus tax calculator UK, reclaim tax on bonus, salary sacrifice bonus">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyPayPicture">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://mypaypicture.com/pension-reclaim.html">
+<meta property="og:title" content="Bonus Tax Reclaim Calculator UK | My Pension Reclaim">
+<meta property="og:description" content="Paid too much tax on your bonus? If payroll closed before you could use salary sacrifice, you may reclaim thousands via a pension contribution. Free UK calculator.">
+<meta property="og:image" content="https://mypaypicture.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bonus Tax Reclaim Calculator UK | My Pension Reclaim">
+<meta name="twitter:description" content="Paid too much tax on your bonus? If payroll closed before you could use salary sacrifice, you may reclaim thousands via a pension contribution. Free UK calculator.">
+<meta name="twitter:image" content="https://mypaypicture.com/og-image.png">
 <link rel="canonical" href="https://mypaypicture.com/pension-reclaim.html">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,700&display=swap" rel="stylesheet">
 <style>
+  .sanity-note {
+    display:none; margin-top:0.4rem; font-size:0.76rem; line-height:1.45;
+    color:#92400e; background:#fffbeb; border:1px solid #fde68a;
+    border-radius:8px; padding:0.45rem 0.6rem;
+  }
+  .sanity-note.show { display:block; }
+
   :root {
     --ink:         #2a2000;
     --ink-mid:     #3d2d00;
@@ -477,6 +498,110 @@
   .calc-panel h3 { font-size:1.15rem; font-weight:800; letter-spacing:-0.02em; margin-bottom:0.3rem; }
   .calc-panel .panel-sub { font-size:0.84rem; color:var(--slate-soft,#5a7282); line-height:1.55; margin-bottom:1.35rem; }
 
+
+  /* ── M2: the save offer, dimmed until it is earned ────────────────── */
+  .pack-section.is-waiting .pack-grid { opacity:0.45; }
+  .pack-section.is-waiting .pack-btn,
+  .pack-section.is-waiting .pack-list,
+  .pack-section.is-waiting .pack-badge { pointer-events:none; }
+  .pack-section .pack-grid { transition:opacity 0.3s ease; }
+  @media (prefers-reduced-motion:reduce) {
+    .pack-section .pack-grid { transition:none; }
+  }
+
+  /* ── M4: closing card ───────────────────────────────────── */
+  .next-card {
+    margin-top:1rem; padding:1.3rem 1.25rem; border-radius:16px;
+    background:var(--surface,#fff); border:1px solid var(--border);
+  }
+  .next-card h4 {
+    font-size:0.95rem; font-weight:800; letter-spacing:-0.01em;
+    margin:0 0 0.75rem; color:var(--ink);
+  }
+  .next-list { margin:0; padding-left:1.15rem; }
+  .next-list li {
+    font-size:0.84rem; line-height:1.55; color:var(--slate-soft,#5a7282);
+    margin-bottom:0.5rem;
+  }
+  .next-list li:last-child { margin-bottom:0; }
+  .next-link {
+    display:inline-block; margin-top:0.9rem;
+    font-size:0.82rem; font-weight:700; color:var(--ink); text-decoration:none;
+    border-bottom:2px solid var(--sky,#5cc3e8); padding-bottom:1px;
+  }
+  .next-link:hover { opacity:0.75; }
+
+  /* ── Example chip (C2) ─────────────────────────────────── */
+  .example-row { display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; margin:-0.5rem 0 1.4rem; }
+  .example-chip {
+    font-family:inherit; font-size:0.78rem; font-weight:700; cursor:pointer;
+    padding:0.42rem 0.85rem; border-radius:999px;
+    border:1px solid var(--border); background:var(--surface,#fff); color:var(--ink);
+    transition:background 0.15s, border-color 0.15s;
+  }
+  .example-chip:hover { background:rgba(0,0,0,0.035); border-color:var(--slate-soft,#5a7282); }
+  .example-hint { font-size:0.76rem; color:var(--slate-soft,#5a7282); }
+  .example-note {
+    display:none; align-items:center; justify-content:space-between; gap:0.75rem;
+    margin:-0.5rem 0 1.4rem; padding:0.55rem 0.85rem; border-radius:10px;
+    background:rgba(92,195,232,0.12); border:1px solid rgba(92,195,232,0.35);
+    font-size:0.76rem; color:var(--ink);
+  }
+  .example-note.show { display:flex; }
+  .example-clear {
+    font-family:inherit; font-size:0.74rem; font-weight:700; cursor:pointer;
+    background:none; border:none; color:var(--slate-soft,#5a7282); text-decoration:underline;
+    padding:0; flex-shrink:0;
+  }
+  input.is-example { color:var(--slate-soft,#5a7282); font-style:italic; }
+
+  /* ── Mobile result bar (P1) ─────────────────────────────── */
+  .mobile-bar { display:none; }
+  @media (max-width:880px) {
+    .mobile-bar {
+      display:block; position:fixed; left:0; right:0; bottom:0; z-index:60;
+      background:var(--ink,#314855); color:#fff;
+      box-shadow:0 -4px 20px rgba(0,0,0,0.18);
+      padding-bottom:env(safe-area-inset-bottom, 0px);
+      transform:translateY(110%); transition:transform 0.28s ease;
+    }
+    .mobile-bar.show { transform:translateY(0); }
+    .mobile-bar.dismissed { display:none; }
+    .mobile-bar-inner {
+      display:grid; grid-template-columns:1fr auto; align-items:center;
+      gap:0.15rem 1rem; padding:0.7rem 2.6rem 0.7rem 1.15rem;
+      text-decoration:none; color:inherit;
+    }
+    .mobile-bar-lbl {
+      grid-column:1; font-size:0.6rem; font-weight:700; letter-spacing:0.09em;
+      text-transform:uppercase; color:rgba(255,255,255,0.55);
+    }
+    .mobile-bar-amt {
+      grid-column:1; font-size:1.45rem; font-weight:800; letter-spacing:-0.02em; line-height:1.1;
+    }
+    .mobile-bar-cta {
+      grid-column:2; grid-row:1 / span 2; font-size:0.76rem; font-weight:700;
+      color:var(--sky,#5cc3e8); white-space:nowrap;
+    }
+    .mobile-bar-close {
+      position:absolute; top:0.45rem; right:0.6rem;
+      background:none; border:none; cursor:pointer; padding:0.25rem 0.45rem;
+      color:rgba(255,255,255,0.5); font-size:1.15rem; line-height:1; font-family:inherit;
+    }
+    body { padding-bottom:4.75rem; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .mobile-bar { transition:none; }
+  }
+
+  /* ── Save panel (honest capture) ─────────────────────────── */
+  .save-note { font-size:0.72rem; color:var(--slate-soft,#5a7282); margin-top:0.6rem; line-height:1.45; }
+  .pack-btn.ghost {
+    background:var(--surface,#fff); color:var(--ink); border:1px solid var(--border);
+  }
+  .pack-btn.ghost:hover { background:rgba(0,0,0,0.035); }
+  .pack-btn + .pack-btn { margin-top:0.5rem; }
+
   .live-hero { border-radius:16px; padding:1.5rem 1.25rem; text-align:center; background:#f0fdf4; margin-bottom:1rem; transition:background 0.25s; }
   .live-hero.empty { background:rgba(0,0,0,0.03); }
   .live-hero-lbl { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.09em; color:var(--slate-soft,#5a7282); margin-bottom:0.6rem; }
@@ -596,6 +721,95 @@
   }
 
 </style>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mypaypicture.com/pension-reclaim.html#app",
+   "name": "My Pension Reclaim",
+   "url": "https://mypaypicture.com/pension-reclaim.html",
+   "description": "Calculate how much tax you can reclaim on a bonus by making a pension contribution.",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP"
+   },
+   "publisher": {
+    "@id": "https://mypaypicture.com/#org"
+   },
+   "audience": {
+    "@type": "Audience",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "United Kingdom"
+    }
+   },
+   "inLanguage": "en-GB"
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://mypaypicture.com/#org",
+   "name": "MyPayPicture",
+   "url": "https://mypaypicture.com/",
+   "description": "Free, independent UK personal finance calculators.",
+   "email": "hello@mypaypicture.com"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "MyPayPicture",
+     "item": "https://mypaypicture.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "My Pension Reclaim",
+     "item": "https://mypaypicture.com/pension-reclaim.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mypaypicture.com/pension-reclaim.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can I reclaim tax paid on my bonus?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Largely yes, through a pension contribution. If your bonus was paid through payroll without salary sacrifice, you will have paid Income Tax and National Insurance on it. Paying some or all of the net bonus into a pension recovers the Income Tax: your provider adds basic-rate relief automatically, and higher-rate taxpayers claim the additional 20% through Self Assessment."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I reclaim the National Insurance on my bonus?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. National Insurance cannot be recovered once it has been deducted. This is the real cost of missing the salary sacrifice window, and it is why electing salary sacrifice before payroll closes is always better than reclaiming afterwards."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much can I reclaim on a £15,000 bonus?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On an £80,000 salary, a £15,000 bonus attracts roughly £6,000 in Income Tax and £300 in National Insurance, leaving about £8,700 net. Paying that £8,700 into a pension grosses up to £10,875 with basic-rate relief, and a higher-rate taxpayer can then reclaim around £2,175 through Self Assessment."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -689,7 +903,7 @@
       <h1>Paid too much tax<br><em>on your bonus?</em></h1>
       <p>If your bonus went through payroll without salary sacrifice, you may be able to reclaim thousands. Find out in two minutes.</p>
       <a class="hero-cta" href="#start">Start here &mdash; the calculator is free <span class="arrow">&#9662;</span></a>
-      <div class="hero-trust"><span><span class="tick" style="color:var(--sky)">&#10003;</span> Free, no signup</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> Nothing stored</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> 2025/26 rates</span></div>
+      <div class="hero-trust"><span><span class="tick" style="color:var(--sky)">&#10003;</span> Free, no signup</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> Nothing leaves your device</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> 2026/27 rates</span></div>
     </div>
     <div class="hero-visual">
       <div class="hero-visual-frame">
@@ -714,9 +928,17 @@
       </div>
     </div>
   </div>
-  <div class="hero-stats"><div><div class="hero-stat-num">2<em style="color:var(--sky)">min</em></div><div class="hero-stat-lbl">To your answer</div></div><div><div class="hero-stat-num">£2k+</div><div class="hero-stat-lbl">Typical reclaim</div></div><div><div class="hero-stat-num">£0</div><div class="hero-stat-lbl">To use</div></div><div><div class="hero-stat-num">3</div><div class="hero-stat-lbl">Simple steps</div></div></div>
+  <div class="hero-stats"><div><div class="hero-stat-num">2<em style="color:var(--sky)">min</em></div><div class="hero-stat-lbl">To your answer</div></div><div><div class="hero-stat-num">40<em style="color:var(--sky)">%</em></div><div class="hero-stat-lbl">Relief at higher rate</div></div><div><div class="hero-stat-num">£0</div><div class="hero-stat-lbl">To use</div></div><div><div class="hero-stat-num">3</div><div class="hero-stat-lbl">Simple steps</div></div></div>
 </div>
 
+<div class="mobile-bar" id="mobileBar" aria-hidden="true">
+  <button type="button" class="mobile-bar-close" onclick="dismissBar()" aria-label="Hide">&times;</button>
+  <a class="mobile-bar-inner" href="#liveHero">
+    <span class="mobile-bar-lbl" id="mobileBarLbl">You could reclaim</span>
+    <span class="mobile-bar-amt" id="mobileBarAmt">&pound;0</span>
+    <span class="mobile-bar-cta">See breakdown &#8595;</span>
+  </a>
+</div>
 <div class="container">
   <div id="start"></div>
   <div class="calc-split">
@@ -725,12 +947,20 @@
     <div class="calc-panel">
       <h3>Your bonus</h3>
       <p class="panel-sub">Change anything and the numbers on the right update instantly.</p>
+      <div class="example-row" id="exampleRow">
+        <button type="button" class="example-chip" onclick="fillExample()">Try an example</button>
+        <span class="example-hint">Not sure where to start? We&rsquo;ll fill in a typical case.</span>
+      </div>
+      <div class="example-note" id="exampleNote">
+        <span>Example figures &mdash; type over them with yours.</span>
+        <button type="button" class="example-clear" onclick="clearExample()">Clear</button>
+      </div>
 
       <div class="field-group">
         <label>Gross bonus amount</label>
         <div class="input-wrap">
           <span class="input-prefix">&pound;</span>
-          <input type="number" id="bonusAmount" placeholder="e.g. 15000" min="0" value="15000" oninput="live()">
+          <input type="number" inputmode="decimal" id="bonusAmount" placeholder="e.g. 6000" min="0" oninput="unExample(this);live()" data-sane-max="500000" data-sane-msg="That is above £500,000 — check you have not added a zero.">
         </div>
       </div>
 
@@ -738,7 +968,7 @@
         <label>Your annual salary (excluding bonus)</label>
         <div class="input-wrap">
           <span class="input-prefix">&pound;</span>
-          <input type="number" id="annualSalary" placeholder="e.g. 80000" min="0" value="80000" oninput="live()">
+          <input type="number" inputmode="decimal" id="annualSalary" placeholder="e.g. 52000" min="0" oninput="unExample(this);live()" data-sane-max="500000" data-sane-msg="That is above £500,000 — check you have not added a zero.">
         </div>
         <p class="hint">Tells us whether the bonus falls into higher-rate tax.</p>
       </div>
@@ -764,7 +994,7 @@
         <label>How much of your net bonus will you put into a pension?</label>
         <div class="input-wrap">
           <span class="input-prefix">&pound;</span>
-          <input type="number" id="contributionAmount" placeholder="e.g. 8700" min="0" oninput="live()">
+          <input type="number" inputmode="decimal" id="contributionAmount" placeholder="e.g. 3480" min="0" oninput="unExample(this);live()">
         </div>
         <p class="hint" id="netBonusHint">Enter up to your full net bonus.</p>
       </div>
@@ -773,7 +1003,7 @@
         <label>Future salary sacrifice &mdash; monthly increase</label>
         <div class="input-wrap">
           <span class="input-prefix">&pound;</span>
-          <input type="number" id="futureSacrifice" placeholder="e.g. 200" min="0" oninput="live()">
+          <input type="number" inputmode="decimal" id="futureSacrifice" placeholder="e.g. 200" min="0" oninput="unExample(this);live()">
         </div>
         <p class="hint">Optional &mdash; see what changing it going forward would save each year.</p>
       </div>
@@ -783,7 +1013,7 @@
     <div class="calc-results">
       <div class="calc-panel">
         <div class="live-hero" id="liveHero">
-          <div class="live-hero-lbl">You could reclaim</div>
+          <div class="live-hero-lbl" id="liveLabel">You could reclaim</div>
           <div class="live-hero-amt" id="liveAmount">&pound;0</div>
           <div class="live-hero-sub" id="liveSub">Enter your bonus to see what you can get back.</div>
         </div>
@@ -793,31 +1023,29 @@
 
       </div>
     
-<div class="pack-section pack-inline" id="packs">
+<div class="pack-section pack-inline is-waiting" id="packs">
     <div class="pack-head">
-      <h3>Nearly there &mdash; save your results</h3>
-      <p>Keep your figures, or get the full breakdown to take to an accountant.</p>
+      <h3 id="packHeading">Save your results</h3>
+      <p id="packSub">Once you have a figure, you can keep it or get the full breakdown.</p>
     </div>
 
     <div class="pack-grid">
 
       <div class="pack">
-        <div class="pack-name">Email Summary</div>
-        <div class="pack-tagline">Your key figures, sent to you</div>
+        <div class="pack-name">Keep your figures</div>
+        <div class="pack-tagline">Copy them, or send them to yourself</div>
         <div class="pack-price-row">
           <div class="pack-price free">Free</div>
         </div>
         <ul class="pack-list">
-          <li><span class="pack-tick">&#10003;</span><span>Your headline reclaim figure</span></li>
-          <li><span class="pack-tick">&#10003;</span><span>Tax and NI breakdown</span></li>
-          <li><span class="pack-tick">&#10003;</span><span>A link back to revisit anytime</span></li>
+          <li><span class="pack-tick">&#10003;</span><span>Your headline figure, with the full tax and NI breakdown</span></li>
+          <li><span class="pack-tick">&#10003;</span><span>The four-year deadline to claim</span></li>
+          <li><span class="pack-tick">&#10003;</span><span>A link back to rework them anytime</span></li>
         </ul>
-        <button class="pack-btn dark" onclick="openPackEmail()">Email my results &mdash; Free</button>
-        <div class="pack-email" id="packEmail">
-          <input type="email" id="packEmailInput" placeholder="your@email.com">
-          <button class="pack-btn dark" onclick="sendPackEmail()">Send it</button>
-          <div class="pack-email-done" id="packEmailDone">&#10003; On its way &mdash; check your inbox.</div>
-        </div>
+        <button class="pack-btn dark" onclick="copySummary()">Copy my figures</button>
+        <button class="pack-btn ghost" onclick="emailSummary()">Open in my email app</button>
+        <div class="pack-email-done" id="packCopyDone"></div>
+        <p class="save-note">Both of these stay on your device. Your figures are not sent to us and we never see them.</p>
       </div>
 
       <div class="pack featured">
@@ -826,7 +1054,6 @@
         <div class="pack-tagline">Everything, documented and dated</div>
         <div class="pack-price-row">
           <div class="pack-price">&pound;4.99</div>
-          <div class="pack-was">Your accountant would charge more to work this out</div>
         </div>
         <ul class="pack-list">
           <li><span class="pack-tick">&#10003;</span><span><strong>Everything in the email</strong></span></li>
@@ -840,7 +1067,16 @@
 
     </div>
 
-    <div class="pack-foot">Instant download after payment &bull; Secure checkout via Stripe &bull; No account needed &bull; Nothing stored on our servers</div>
+    <div class="pack-foot">Instant download after payment &bull; Secure checkout via Stripe &bull; No account needed &bull; Nothing you enter leaves your device</div>
+  </div>
+  <div class="next-card" id="nextCard">
+    <h4>What to do next</h4>
+    <ol class="next-list">
+      <li>Pay the contribution into your pension before the tax year ends, if you have not already.</li>
+      <li>Check whether you need to register for Self Assessment &mdash; the walkthrough is just below.</li>
+      <li>Enter the <strong>gross</strong> contribution on your return, not the amount that left your bank account.</li>
+    </ol>
+    <a class="next-link" href="#step4">Read the step-by-step &#8595;</a>
   </div>
       </div>
 
@@ -856,8 +1092,10 @@
 
     <div class="alert-box warning">
       <h4>⚠ Key deadlines</h4>
-      <p><strong>Register by 5 October 2025</strong> to file for the 2024/25 tax year.<br>
-      <strong>File online by 31 January 2026.</strong></p>
+      <p>Which dates apply depends on the tax year your bonus fell in.<br><br>
+      <strong>Bonus in 2025/26</strong> (6 April 2025 &ndash; 5 April 2026): file online by <strong>31 January 2027</strong>. Registration closed on 5 October 2026, so register now if you have not.<br><br>
+      <strong>Bonus in 2026/27</strong> (from 6 April 2026): register by <strong>5 October 2027</strong>, file by <strong>31 January 2028</strong>.<br><br>
+      You have four years from the end of the tax year to claim, so an earlier bonus may still be in time.</p>
     </div>
 
     <ul class="checklist">
@@ -972,7 +1210,7 @@
     state.bonus = bonus;
     state.salary = salary;
 
-    // 2024/25 rates
+    // Thresholds frozen to April 2031; current for 2026/27
     const basicLimit = 50270;
     const higherLimit = 125140;
     const paLimit = 12570;
@@ -1043,21 +1281,49 @@
                   : 'Enter up to your full net bonus.';
     document.getElementById('contributionAmount').placeholder = r.netBonus > 0 ? Math.round(r.netBonus) : 'e.g. 8700';
 
+    var lblEl = document.getElementById('liveLabel');
+    var barLabel, barAmount;
+    var prevAmt = amtEl.textContent;
+
     if (r.bonus <= 0) {
       hero.classList.add('empty');
+      lblEl.textContent = 'You could reclaim';
       amtEl.textContent = fmt(0);
       subEl.textContent = 'Enter your bonus to see what you can get back.';
+      barLabel = 'You could reclaim'; barAmount = fmt(0);
     } else if (contrib <= 0) {
       hero.classList.add('empty');
+      lblEl.textContent = 'HMRC took';
       amtEl.textContent = fmt(r.taxOnBonus);
-      subEl.innerHTML = 'That is the income tax on your bonus. Enter a pension contribution to see how much of it you can recover.';
+      subEl.innerHTML = 'That is the income tax on your bonus. Most of it is recoverable \u2014 enter a pension contribution to see how much.';
+      barLabel = 'HMRC took'; barAmount = fmt(r.taxOnBonus);
+    } else if (higherRelief > 0) {
+      hero.classList.remove('empty');
+      lblEl.textContent = 'HMRC is holding';
+      amtEl.textContent = fmt(higherRelief);
+      subEl.innerHTML = 'This is your money, not a windfall. You have four years from the end of the tax year to claim it through Self Assessment. Your ' +
+        fmt(contrib) + ' contribution becomes <strong>' + fmt(gross) + '</strong> in your pension.';
+      barLabel = 'HMRC is holding'; barAmount = fmt(higherRelief);
     } else {
       hero.classList.remove('empty');
-      amtEl.textContent = fmt(higherRelief);
-      subEl.innerHTML = higherRelief > 0
-        ? 'Claim this back through Self Assessment. Your ' + fmt(contrib) + ' contribution becomes <strong>' + fmt(gross) + '</strong> in your pension.'
-        : 'At your income you are a basic-rate taxpayer, so relief is claimed automatically. Your ' + fmt(contrib) + ' becomes <strong>' + fmt(gross) + '</strong> in your pension.';
+      lblEl.textContent = 'Already claimed for you';
+      amtEl.textContent = fmt(basicRelief);
+      subEl.innerHTML = 'At your income you are a basic-rate taxpayer, so your provider claims this automatically \u2014 there is nothing to reclaim. Your ' +
+        fmt(contrib) + ' becomes <strong>' + fmt(gross) + '</strong> in your pension.';
+      barLabel = 'Added by your provider'; barAmount = fmt(basicRelief);
     }
+
+    // Peak moment: animate only on the transition into a real reclaim figure,
+    // once per session, and never for anyone who has asked for less motion.
+    if (!_peakDone && higherRelief > 0 && contrib > 0 && prevAmt !== amtEl.textContent) {
+      _peakDone = true;
+      countUp(amtEl, higherRelief);
+    }
+
+    // M2: the save offer only claims progress once there is progress to claim.
+    setPackState(contrib > 0 && r.bonus > 0);
+
+    updateBar(barLabel, barAmount, r.bonus > 0);
 
     var rows = '';
     rows += row('Gross bonus', fmt(r.bonus));
@@ -1102,24 +1368,171 @@
   }
 
 
-  function openPackEmail() {
-    var el = document.getElementById('packEmail');
-    el.classList.add('open');
-    var i = document.getElementById('packEmailInput');
-    if (i) i.focus();
-    gaEvent('email_capture_opened', {tool:'MyPensionReclaim'});
+  // Opens the visitor's own mail client with their actual figures in the body.
+  // Nothing is transmitted to MyPayPicture, and the copy says so.
+  function emailSummary() {
+    var subject = encodeURIComponent('My bonus reclaim figures \u2014 MyPayPicture');
+    var body = encodeURIComponent(buildSummary());
+    var done = document.getElementById('packCopyDone');
+    if (done) {
+      done.textContent = 'Your email app should be opening with the figures in it. If nothing happens, use Copy instead.';
+      done.classList.add('show');
+    }
+    gaEvent('results_emailed', {tool:'MyPensionReclaim'});
+    window.location.href = 'mailto:?subject=' + subject + '&body=' + body;
   }
-  function sendPackEmail() {
-    var i = document.getElementById('packEmailInput');
-    if (!i || !i.value || i.value.indexOf('@') === -1) { if(i) i.style.borderColor = '#ef4444'; return; }
-    i.style.borderColor = '#15803d';
-    gaEvent('email_captured', {tool:'MyPensionReclaim'});
-    document.getElementById('packEmailDone').classList.add('show');
-    i.style.display = 'none';
-    i.nextElementSibling.style.display = 'none';
-    var sub = encodeURIComponent('My bonus reclaim results \u2014 MyPayPicture');
-    var body = encodeURIComponent('Here are your results from MyPayPicture. Revisit anytime at mypaypicture.com/pension-reclaim.html');
-    window.open('mailto:' + i.value + '?subject=' + sub + '&body=' + body, '_blank');
+
+
+  // ── M2: hold the save offer until the figure is real ────────────────
+  function setPackState(ready) {
+    var packs = document.getElementById('packs');
+    if (!packs) return;
+    var wasWaiting = packs.classList.contains('is-waiting');
+    packs.classList.toggle('is-waiting', !ready);
+    if (ready && wasWaiting) {
+      document.getElementById('packHeading').textContent = 'You have got your number \u2014 keep it';
+      document.getElementById('packSub').textContent = 'Save the figures, or get the full breakdown to take to an accountant.';
+    } else if (!ready) {
+      document.getElementById('packHeading').textContent = 'Save your results';
+      document.getElementById('packSub').textContent = 'Once you have a figure, you can keep it or get the full breakdown.';
+    }
+  }
+
+  // ── M4: peak moment ─────────────────────────────────────────
+  var _peakDone = false;
+  function countUp(el, target) {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !target || target <= 0) { el.textContent = fmt(target); return; }
+    var DURATION = 420, start = null;
+    function frame(ts) {
+      if (start === null) start = ts;
+      var t = Math.min(1, (ts - start) / DURATION);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = fmt(target * eased);
+      if (t < 1) requestAnimationFrame(frame);
+      else el.textContent = fmt(target);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // Initial render: with no pre-filled values the panel must still draw its
+  // empty state and prime the mobile bar.
+  window.addEventListener('DOMContentLoaded', function(){
+    if (typeof live === 'function') live();
+  });
+
+  // ── C2: labelled example ─────────────────────────────────────
+  var EXAMPLE_FIELDS = ['annualSalary','bonusAmount','contributionAmount'];
+  function fillExample() {
+    var vals = { annualSalary: 52000, bonusAmount: 6000, contributionAmount: 3480 };
+    EXAMPLE_FIELDS.forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.value = vals[id];
+      el.classList.add('is-example');
+    });
+    document.getElementById('exampleNote').classList.add('show');
+    document.getElementById('exampleRow').style.display = 'none';
+    if (typeof gaEvent === 'function') gaEvent('example_filled', {tool:'MyPensionReclaim'});
+    live();
+  }
+  function clearExample() {
+    EXAMPLE_FIELDS.forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (el.classList.contains('is-example')) { el.value = ''; el.classList.remove('is-example'); }
+    });
+    document.getElementById('exampleNote').classList.remove('show');
+    document.getElementById('exampleRow').style.display = '';
+    live();
+  }
+  function unExample(el) {
+    if (el && el.classList.contains('is-example')) el.classList.remove('is-example');
+    var anyLeft = EXAMPLE_FIELDS.some(function(id){
+      var f = document.getElementById(id);
+      return f && f.classList.contains('is-example');
+    });
+    if (!anyLeft) {
+      var n = document.getElementById('exampleNote');
+      if (n) n.classList.remove('show');
+    }
+  }
+
+  // ── P1: mobile result bar ──────────────────────────────────
+  var barDismissed = false, resultsVisible = false;
+  function updateBar(label, amount, active) {
+    var bar = document.getElementById('mobileBar');
+    if (!bar || barDismissed) return;
+    document.getElementById('mobileBarLbl').textContent = label;
+    document.getElementById('mobileBarAmt').textContent = amount;
+    var show = active && !resultsVisible;
+    bar.classList.toggle('show', show);
+    bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+  }
+  function dismissBar() {
+    barDismissed = true;
+    var bar = document.getElementById('mobileBar');
+    if (bar) { bar.classList.remove('show'); bar.classList.add('dismissed'); }
+  }
+  // Hide the bar while the real results panel is on screen, so the figure
+  // is never shown twice at once.
+  if (typeof IntersectionObserver !== 'undefined') {
+    window.addEventListener('DOMContentLoaded', function(){
+      var target = document.getElementById('liveHero');
+      if (!target) return;
+      new IntersectionObserver(function(entries){
+        resultsVisible = entries[0].isIntersecting;
+        if (typeof live === 'function') live();
+      }, { threshold: 0.35 }).observe(target);
+    });
+  }
+
+  // ── Honest save: build a plain-text summary of what is on screen ──────
+  function buildSummary() {
+    var r = calcTax();
+    var contrib = parseFloat(document.getElementById('contributionAmount').value) || 0;
+    var gross = contrib > 0 ? contrib / 0.8 : 0;
+    var higherRelief = state.isHigherRate ? gross * 0.20 : 0;
+    var L = [];
+    L.push('My bonus reclaim figures \u2014 MyPayPicture');
+    L.push('');
+    L.push('Gross bonus:            ' + fmt(r.bonus));
+    L.push('Income tax on bonus:    ' + fmt(r.taxOnBonus));
+    L.push('National Insurance:     ' + fmt(r.niOnBonus) + '  (not recoverable)');
+    L.push('Net bonus received:     ' + fmt(r.netBonus));
+    if (contrib > 0) {
+      L.push('');
+      L.push('Paid into pension:      ' + fmt(contrib));
+      L.push('Basic-rate relief:      ' + fmt(gross - contrib) + '  (added by your provider)');
+      if (higherRelief > 0)
+        L.push('Higher-rate relief:     ' + fmt(higherRelief) + '  (you claim this via Self Assessment)');
+      L.push('Total in your pension:  ' + fmt(gross));
+    }
+    L.push('');
+    L.push('You have four years from the end of the tax year to claim higher-rate relief.');
+    L.push('Rework these figures any time at https://mypaypicture.com/pension-reclaim.html');
+    L.push('Estimate only, not financial advice. Check with HMRC or an adviser before filing.');
+    return L.join('\n');
+  }
+  function copySummary() {
+    var txt = buildSummary();
+    var done = document.getElementById('packCopyDone');
+    function ok(){ if (done) { done.textContent = '\u2713 Copied to your clipboard.'; done.classList.add('show'); } }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(ok, fallback);
+    } else { fallback(); }
+    function fallback(){
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.setAttribute('readonly','');
+        ta.style.position = 'absolute'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta); ok();
+      } catch(e) {
+        if (done) { done.textContent = 'Couldn\u2019t copy automatically \u2014 select the figures above instead.'; done.classList.add('show'); }
+      }
+    }
+    if (typeof gaEvent === 'function') gaEvent('results_copied', {tool:'MyPensionReclaim'});
   }
 
   function row(lbl, val, colour, sub) {
@@ -1241,7 +1654,7 @@
 
   // ── MYPAYPICTURE CHAT ─────────────────────────────────────────────────────
   const WORKER_URL = 'https://mypaypicture-api.proud-truth-9c88.workers.dev';
-  const SYS_PROMPT = 'You are a helpful UK personal finance assistant embedded in MyPayPicture\'s Pension Reclaim tool. This tool helps employed people who have missed salary sacrifice on a bonus understand how to reclaim tax through a personal pension contribution and Self Assessment.\n\nKey topics: salary sacrifice, personal pension contributions, relief at source, Self Assessment registration, UTR numbers, basic vs higher rate tax relief, NI savings, annual allowance (2024/25).\n\nRules:\n- Use UK English and 2024/25 tax rates (personal allowance 12570, basic rate to 50270, higher rate to 125140)\n- General information only, not personalised financial or tax advice\n- Suggest users verify with HMRC or a qualified adviser\n- Concise, warm, plain English';
+  const SYS_PROMPT = 'You are a helpful UK personal finance assistant embedded in MyPayPicture\'s Pension Reclaim tool. This tool helps employed people who have missed salary sacrifice on a bonus understand how to reclaim tax through a personal pension contribution and Self Assessment.\n\nKey topics: salary sacrifice, personal pension contributions, relief at source, Self Assessment registration, UTR numbers, basic vs higher rate tax relief, NI savings, annual allowance (2026/27).\n\nRules:\n- Use UK English and 2026/27 tax rates (personal allowance 12570, basic rate to 50270, higher rate to 125140)\n- General information only, not personalised financial or tax advice\n- Suggest users verify with HMRC or a qualified adviser\n- Concise, warm, plain English';
   let chatHist = [];
   let chatBusy = false;
 
@@ -1461,7 +1874,7 @@
       var ph = doc.internal.pageSize.height;
       doc.setFillColor(...light); doc.rect(0,ph-18,210,18,'F');
       doc.setFont('helvetica','italic'); doc.setFontSize(7); doc.setTextColor(120,120,140);
-      doc.text('Illustrative only \u2014 not financial advice. Based on 2024/25 UK tax rates. Speak to a qualified financial adviser before making changes.', 14, ph-10);
+      doc.text('Illustrative only \u2014 not financial advice. Based on 2026/27 UK tax rates. Speak to a qualified financial adviser before making changes.', 14, ph-10);
       doc.text('mypaypicture.com', 196, ph-4, {align:'right'});
 
       doc.save('MyPayPicture-My Pension Reclaim-Report.pdf');
@@ -1509,9 +1922,54 @@
 <footer style="background:#314855; padding:2.5rem; border-top:3px solid #ffdb00; margin-top:2rem;">
   <div style="max-width:920px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
     <div style="font-family:'Nunito', sans-serif; font-size:1.3rem; color:white; font-weight:800;">MyPay<em style="font-style:italic; color:#ffdb00;">Picture</em></div>
-    <p style="color:rgba(255,255,255,0.3); font-size:0.78rem; max-width:520px; line-height:1.6; margin:0;">Illustrative scenarios only &mdash; not financial, tax or legal advice. Always consult a qualified adviser before making decisions. No data is stored. &copy; MyPayPicture 2025.</p>
+    <p style="color:rgba(255,255,255,0.3); font-size:0.78rem; max-width:520px; line-height:1.6; margin:0;">Illustrative scenarios only &mdash; not financial, tax or legal advice. Always consult a qualified adviser before making decisions. Nothing you enter leaves your device. &copy; MyPayPicture 2026.</p>
   </div>
 </footer>
 <!-- /canonical footer -->
+<script data-cfasync="false">
+/* Money field guards (shared).
+   1. A focused type="number" input changes value on scroll in most browsers,
+      which silently corrupts a figure the user has already entered.
+   2. A mistyped extra zero otherwise produces a confident, well-formatted,
+      wrong answer. Fields carrying data-sane-max get an inline sanity note. */
+(function(){
+  function isNum(el){ return el && el.tagName === 'INPUT' && el.type === 'number'; }
+
+  document.addEventListener('wheel', function(e){
+    if (isNum(document.activeElement) && document.activeElement === e.target) {
+      document.activeElement.blur();
+    }
+  }, { passive: true });
+
+  function noteFor(el){
+    var id = el.id + '__sane';
+    var n = document.getElementById(id);
+    if (!n) {
+      n = document.createElement('p');
+      n.id = id;
+      n.className = 'sanity-note';
+      n.setAttribute('role','status');
+      (el.closest('.field-group') || el.parentNode).appendChild(n);
+    }
+    return n;
+  }
+  function checkSanity(el){
+    var max = parseFloat(el.getAttribute('data-sane-max'));
+    if (!max) return;
+    var v = parseFloat(el.value);
+    var n = noteFor(el);
+    if (!isNaN(v) && v > max) {
+      n.textContent = el.getAttribute('data-sane-msg') ||
+        'That looks unusually high \u2014 check you have not added a zero.';
+      n.classList.add('show');
+    } else {
+      n.classList.remove('show');
+    }
+  }
+  document.addEventListener('input', function(e){
+    if (isNum(e.target) && e.target.hasAttribute('data-sane-max')) checkSanity(e.target);
+  });
+})();
+</script>
 </body>
 </html>

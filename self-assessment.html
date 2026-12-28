@@ -80,10 +80,63 @@
 <meta name="apple-mobile-web-app-title" content="MyPayPicture">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#0f1f38">
-<title>My Self Assessment — MyPayPicture</title>
+<title>Do I Need to File a Self Assessment? UK Checker | My Self Assessment</title>
+<meta name="description" content="A straight yes or no on whether you need to file a Self Assessment tax return, plus an estimate of what you might owe or be owed. Free UK checker.">
+
+<meta name="keywords" content="do I need to file self assessment, self assessment checker UK">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyPayPicture">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://mypaypicture.com/self-assessment.html">
+<meta property="og:title" content="Do I Need to File a Self Assessment? UK Checker | My Self Assessment">
+<meta property="og:description" content="A straight yes or no on whether you need to file a Self Assessment tax return, plus an estimate of what you might owe or be owed. Free UK checker.">
+<meta property="og:image" content="https://mypaypicture.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Do I Need to File a Self Assessment? UK Checker | My Self Assessment">
+<meta name="twitter:description" content="A straight yes or no on whether you need to file a Self Assessment tax return, plus an estimate of what you might owe or be owed. Free UK checker.">
+<meta name="twitter:image" content="https://mypaypicture.com/og-image.png">
 <link rel="canonical" href="https://mypaypicture.com/self-assessment.html">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,700&display=swap" rel="stylesheet">
 <style>
+  /* M1: the step the site completed for you */
+  .step-tab.prefilled {
+    cursor: default; color: var(--accent-dark, #0f766e);
+    background: var(--accent-xpale, #f0fdfa);
+  }
+  .step-tab.prefilled .step-num { color: var(--accent-dark, #0f766e); }
+  .prefilled-note {
+    display: flex; gap: 0.6rem; align-items: flex-start;
+    background: var(--accent-xpale, #f0fdfa);
+    border: 1px solid var(--accent-light, #99f6e4);
+    border-radius: 12px; padding: 0.75rem 0.9rem; margin-bottom: 1rem;
+    font-size: 0.8rem; line-height: 1.5; color: var(--ink);
+  }
+  .prefilled-tick { color: var(--accent-dark, #0f766e); font-weight: 800; flex-shrink: 0; }
+
+  /* P3: workings, quiet and equal, under the one headline figure */
+  .results-lines {
+    margin: 1.5rem 0; padding: 0.25rem 1rem;
+    border: 1px solid var(--border); border-radius: 14px;
+    background: var(--surface);
+  }
+  .result-line {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 1rem; padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .result-line:last-child { border-bottom: none; }
+  .rl-label { font-size: 0.84rem; color: var(--slate-soft, #5a7282); }
+  .rl-label small { display: block; font-size: 0.72rem; opacity: 0.75; }
+  .rl-amount { font-size: 0.95rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+  .sanity-note {
+    display:none; margin-top:0.4rem; font-size:0.76rem; line-height:1.45;
+    color:#92400e; background:#fffbeb; border:1px solid #fde68a;
+    border-radius:8px; padding:0.45rem 0.6rem;
+  }
+  .sanity-note.show { display:block; }
+
   :root {
     --ink:         #1a0933;
     --ink-mid:     #240e45;
@@ -610,6 +663,39 @@
   }
 
 
+  /* Key deadlines list */
+  .deadline-list {
+    border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; background: var(--surface);
+  }
+  .deadline-item {
+    display: grid; grid-template-columns: 14px 128px 1fr;
+    align-items: start; gap: 0.75rem;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .deadline-item:last-child { border-bottom: none; }
+  .deadline-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--slate-soft, #5a7282); margin-top: 0.42rem;
+  }
+  .deadline-dot.urgent { background: #dc2626; box-shadow: 0 0 0 3px rgba(220,38,38,0.14); }
+  .deadline-dot.next   { background: #0ea5e9; }
+  .deadline-dot.passed { background: #cbd5e1; }
+  .deadline-date {
+    font-size: 0.8rem; font-weight: 800; color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .deadline-desc {
+    font-size: 0.8rem; color: var(--slate-soft, #5a7282); line-height: 1.45;
+  }
+  .deadline-item:has(.deadline-dot.passed) .deadline-date,
+  .deadline-item:has(.deadline-dot.passed) .deadline-desc { opacity: 0.55; }
+  @media (max-width: 560px) {
+    .deadline-item { grid-template-columns: 14px 1fr; row-gap: 0.15rem; }
+    .deadline-desc { grid-column: 2; }
+  }
+
   /* ── Save Your Results prompt ──────────────────────────────────────────── */
   .save-prompt { display: flex; gap: 0.75rem; margin: 1.25rem 0; flex-wrap: wrap; }
   .save-prompt-btn { flex: 1; min-width: 170px; display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.85rem 1rem; border-radius: 14px; font-family: 'Nunito', sans-serif; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.15s; text-decoration: none; border: none; }
@@ -720,6 +806,87 @@
   }
 
 </style>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mypaypicture.com/self-assessment.html#app",
+   "name": "My Self Assessment",
+   "url": "https://mypaypicture.com/self-assessment.html",
+   "description": "Check whether you need to file a UK Self Assessment tax return.",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP"
+   },
+   "publisher": {
+    "@id": "https://mypaypicture.com/#org"
+   },
+   "audience": {
+    "@type": "Audience",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "United Kingdom"
+    }
+   },
+   "inLanguage": "en-GB"
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://mypaypicture.com/#org",
+   "name": "MyPayPicture",
+   "url": "https://mypaypicture.com/",
+   "description": "Free, independent UK personal finance calculators.",
+   "email": "hello@mypaypicture.com"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "MyPayPicture",
+     "item": "https://mypaypicture.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "My Self Assessment",
+     "item": "https://mypaypicture.com/self-assessment.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mypaypicture.com/self-assessment.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Do I need to file a Self Assessment tax return?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You generally need to file if you were self-employed and earned more than £1,000, were a company director, had untaxed income such as rental or dividends above the allowances, earned over £150,000, or need to pay the High Income Child Benefit Charge. Most employees taxed entirely through PAYE do not need to file."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When is the Self Assessment deadline?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For online returns, the deadline is 31 January following the end of the tax year. Paper returns are due by 31 October. Any tax owed is also due by 31 January."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -813,7 +980,7 @@
       <h1>Do I need to<br><em>file a return?</em></h1>
       <p>A straight yes or no, plus an estimate of what you might owe or be owed. No HMRC jargon.</p>
       <a class="hero-cta" href="#start">Start here &mdash; the calculator is free <span class="arrow">&#9662;</span></a>
-      <div class="hero-trust"><span><span class="tick" style="color:var(--sky)">&#10003;</span> Free, no signup</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> Nothing stored</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> 2025/26 rates</span></div>
+      <div class="hero-trust"><span><span class="tick" style="color:var(--sky)">&#10003;</span> Free, no signup</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> Nothing leaves your device</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> 2025/26 rates</span></div>
     </div>
     <div class="hero-visual">
       <div class="hero-visual-frame">
@@ -844,6 +1011,7 @@
 <div class="container">
   <div id="start"></div>
   <div class="steps-nav">
+    <div class="step-tab prefilled" id="tab0" aria-disabled="true" title="Set from today&#39;s date"><span class="step-num">&#10003;</span>Tax year 2025/26</div>
     <div class="step-tab active" onclick="goTo(1)" id="tab1"><span class="step-num">1</span>Do you need to file?</div>
     <div class="step-tab" onclick="goTo(2)" id="tab2"><span class="step-num">2</span>Your Income</div>
     <div class="step-tab" onclick="goTo(3)" id="tab3"><span class="step-num">3</span>Deductions</div>
@@ -854,7 +1022,11 @@
 <!-- STEP 1: DO I NEED TO FILE -->
   <div class="card active" id="step1">
     <div class="card-title">Do you need to file a Self Assessment?</div>
-    <p class="card-subtitle">Tick everything that applies to your 2024/25 tax year (6 April 2024 to 5 April 2025). We&rsquo;ll tell you straight away.</p>
+    <div class="prefilled-note">
+      <span class="prefilled-tick">&#10003;</span>
+      <span><strong>Tax year set for you: 2025/26</strong> &mdash; 6 April 2025 to 5 April 2026, the year the 31 January 2027 return covers. Filing late for an earlier year? The same questions apply, but check that year&rsquo;s dates with HMRC.</span>
+    </div>
+    <p class="card-subtitle">Tick everything that applies. We&rsquo;ll tell you straight away.</p>
 
     <div class="check-list" id="triggerList"></div>
 
@@ -870,16 +1042,16 @@
 
     <div class="two-col">
       <div class="field-group">
-        <label>Gross salary (2024/25)</label>
+        <label>Gross salary (2025/26)</label>
         <div class="input-wrap"><span class="input-prefix">£</span>
-          <input type="number" id="empIncome" placeholder="e.g. 55000" min="0" oninput="updateTaxEstimate()">
+          <input inputmode="decimal" type="number" id="empIncome" placeholder="e.g. 55000" min="0" oninput="updateTaxEstimate()" data-sane-max="1000000" data-sane-msg="That is above £1,000,000 — check you have not added a zero.">
         </div>
         <p class="hint">Total gross pay before tax and NI. From your P60.</p>
       </div>
       <div class="field-group">
         <label>Tax already paid via PAYE</label>
         <div class="input-wrap"><span class="input-prefix">£</span>
-          <input type="number" id="payeTax" placeholder="e.g. 12000" min="0" oninput="updateTaxEstimate()">
+          <input inputmode="decimal" type="number" id="payeTax" placeholder="e.g. 12000" min="0" oninput="updateTaxEstimate()" data-sane-max="500000" data-sane-msg="That is above £500,000 of tax — check this is the tax figure, not your pay.">
         </div>
         <p class="hint">The "income tax" figure on your P60.</p>
       </div>
@@ -897,14 +1069,14 @@
         <div class="field-group">
           <label>Self-employment profit</label>
           <div class="input-wrap"><span class="input-prefix">£</span>
-            <input type="number" id="selfEmpProfit" placeholder="0" min="0" oninput="updateTaxEstimate()">
+            <input inputmode="decimal" type="number" id="selfEmpProfit" placeholder="0" min="0" oninput="updateTaxEstimate()" data-sane-max="1000000" data-sane-msg="That is above £1,000,000 — check you have not added a zero.">
           </div>
           <p class="hint">Income minus allowable business expenses. Not turnover.</p>
         </div>
         <div class="field-group">
           <label>Rental profit</label>
           <div class="input-wrap"><span class="input-prefix">£</span>
-            <input type="number" id="rentalProfit" placeholder="0" min="0" oninput="updateTaxEstimate()">
+            <input inputmode="decimal" type="number" id="rentalProfit" placeholder="0" min="0" oninput="updateTaxEstimate()">
           </div>
           <p class="hint">Rent received minus allowable expenses (not mortgage capital).</p>
         </div>
@@ -914,14 +1086,14 @@
         <div class="field-group">
           <label>Dividends received</label>
           <div class="input-wrap"><span class="input-prefix">£</span>
-            <input type="number" id="dividends" placeholder="0" min="0" oninput="updateTaxEstimate()">
+            <input inputmode="decimal" type="number" id="dividends" placeholder="0" min="0" oninput="updateTaxEstimate()">
           </div>
           <p class="hint">From shares, funds, or your own limited company. First £500 is tax-free.</p>
         </div>
         <div class="field-group">
           <label>Other taxable income</label>
           <div class="input-wrap"><span class="input-prefix">£</span>
-            <input type="number" id="otherIncome" placeholder="0" min="0" oninput="updateTaxEstimate()">
+            <input inputmode="decimal" type="number" id="otherIncome" placeholder="0" min="0" oninput="updateTaxEstimate()">
           </div>
           <p class="hint">Foreign income, tips, interest above savings allowance.</p>
         </div>
@@ -946,7 +1118,7 @@
     </div>
     <div id="dedPensionWrap" style="display:none; padding:0.5rem 0 1rem 0;">
       <div class="input-wrap"><span class="input-prefix">£</span>
-        <input type="number" id="pensionContribs" placeholder="0" min="0" oninput="updateTaxEstimate()">
+        <input inputmode="decimal" type="number" id="pensionContribs" placeholder="0" min="0" oninput="updateTaxEstimate()">
       </div>
       <p class="hint">Gross amount including basic-rate top-up. Higher-rate relief claimed via SA.</p>
     </div>
@@ -958,7 +1130,7 @@
     </div>
     <div id="dedGiftaidWrap" style="display:none; padding:0.5rem 0 1rem 0;">
       <div class="input-wrap"><span class="input-prefix">£</span>
-        <input type="number" id="giftAid" placeholder="0" min="0" oninput="updateTaxEstimate()">
+        <input inputmode="decimal" type="number" id="giftAid" placeholder="0" min="0" oninput="updateTaxEstimate()">
       </div>
       <p class="hint">Total amount donated. Charity claims basic rate; higher-rate relief via SA.</p>
     </div>
@@ -970,7 +1142,7 @@
     </div>
     <div id="dedMarriageWrap" style="display:none; padding:0.5rem 0 1rem 0;">
       <div class="input-wrap"><span class="input-prefix">£</span>
-        <input type="number" id="marriageAllowance" placeholder="0" min="0" oninput="updateTaxEstimate()">
+        <input inputmode="decimal" type="number" id="marriageAllowance" placeholder="0" min="0" oninput="updateTaxEstimate()">
       </div>
       <p class="hint">Up to £1,260 transferred from a non-taxpaying spouse. Worth up to £252 off your tax bill.</p>
     </div>
@@ -982,7 +1154,7 @@
     </div>
     <div id="dedStudentWrap" style="display:none; padding:0.5rem 0 1rem 0;">
       <div class="input-wrap"><span class="input-prefix">£</span>
-        <input type="number" id="studentLoan" placeholder="0" min="0" oninput="updateTaxEstimate()">
+        <input inputmode="decimal" type="number" id="studentLoan" placeholder="0" min="0" oninput="updateTaxEstimate()">
       </div>
       <p class="hint">Total repaid in the tax year. Declare if self-employed or above your plan threshold.</p>
     </div>
@@ -1025,7 +1197,7 @@
     </div>
 
     <!-- Quick comparison tiles -->
-    <div class="results-grid" id="taxResultGrid"></div>
+    <div class="results-lines" id="taxResultGrid"></div>
 
     <div class="btn-row" style="margin-top:1.25rem;">
       <button class="btn-secondary" onclick="goTo(3)">&larr; Back</button>
@@ -1070,6 +1242,7 @@
 
     <!-- Deadline hero -->
     <div id="deadlineSection"></div>
+    <div id="deadlineListSection"></div>
 
     <!-- Primary action -->
     <div class="btn-row" style="margin-top:1.25rem;">
@@ -1156,7 +1329,7 @@
   // ── HELPERS ────────────────────────────────────────────────────────────────
   var fmt = function(n) { return '\u00a3' + Math.round(Math.abs(n)).toLocaleString('en-GB'); };
 
-  // ── TAX CONSTANTS 2024/25 ──────────────────────────────────────────────────
+  // ── TAX CONSTANTS 2025/26 ──────────────────────────────────────────────────
   var PA        = 12570;
   var BRT       = 50270;
   var HRT       = 125140;
@@ -1187,24 +1360,30 @@
 
   function calcClass4NI(profit) {
     if (profit <= 12570) return 0;
-    return Math.min(profit - 12570, 50270 - 12570) * 0.09 + Math.max(0, profit - 50270) * 0.02;
+    // 2025/26: 6% between the lower and upper profits limits, 2% above.
+    return Math.min(profit - 12570, 50270 - 12570) * 0.06 + Math.max(0, profit - 50270) * 0.02;
   }
 
   function calcClass2NI(profit) {
-    return profit > 12570 ? 179.40 : 0; // 2024/25 flat rate
+    // Compulsory Class 2 NICs were abolished from 6 April 2024. Entitlement to
+    // State Pension and contributory benefits is preserved automatically for
+    // profits above the small profits threshold, at no charge. Voluntary Class 2
+    // (GBP 3.50/week in 2025/26) is a choice some low-profit traders make, so it
+    // is not added to an estimate here.
+    return 0;
   }
 
   // ── STEP 1: TRIGGERS ──────────────────────────────────────────────────────
   var TRIGGERS = [
     { id: 'selfEmp',     label: 'Self-employed income',             desc: 'Any income from freelance work, a sole trader business, or a partnership.' },
     { id: 'rental',      label: 'Rental income over £2,500',        desc: 'Income from letting property. Under £2,500 can sometimes be dealt with by HMRC directly.' },
-    { id: 'dividends',   label: 'Dividends over £500',              desc: 'From shares, funds, or a limited company you own (2024/25 allowance is £500).' },
+    { id: 'dividends',   label: 'Dividends over £500',              desc: 'From shares, funds, or a limited company you own (2025/26 allowance is £500).' },
     { id: 'highIncome',  label: 'Income over £100,000',             desc: 'Your Personal Allowance tapers to zero above £100,000. You must file to reconcile this.' },
     { id: 'hicbc',       label: 'High Income Child Benefit Charge',  desc: 'Adjusted net income over £60,000 with Child Benefit in your household.' },
     { id: 'foreignInc',  label: 'Foreign income',                   desc: 'Salary, rental, or investment income from abroad.' },
     { id: 'higherRate',  label: 'Higher rate taxpayer with pension', desc: 'Claiming higher rate relief on personal pension contributions not via salary sacrifice.' },
     { id: 'giftAid',     label: 'Higher rate taxpayer with Gift Aid', desc: 'Claiming the additional relief on Gift Aid donations.' },
-    { id: 'cg',          label: 'Capital gains over the annual exempt amount', desc: '\u00a33,000 exempt for 2024/25. Gains from selling shares, property (not main home), crypto etc.' },
+    { id: 'cg',          label: 'Capital gains over the annual exempt amount', desc: '\u00a33,000 exempt for 2025/26. Gains from selling shares, property (not main home), crypto etc.' },
     { id: 'hmrcAsked',   label: 'HMRC has written to ask you to file', desc: 'If HMRC sends a notice to file a return, you must file even if you have no additional tax to pay.' },
   ];
 
@@ -1244,7 +1423,7 @@
       verdict.innerHTML =
         '<div class="filing-banner neutral">' +
           '<div class="filing-banner-icon">&#128173;</div>' +
-          '<div><div class="filing-banner-title">Tick anything that applies to your 2024/25 tax year</div>' +
+          '<div><div class="filing-banner-title">Tick anything that applies to your 2025/26 tax year</div>' +
           '<div class="filing-banner-desc">We&rsquo;ll tell you straight away whether you need to file. If nothing applies, you probably don&rsquo;t need to.</div></div>' +
         '</div>';
       if (ctaRow) {
@@ -1261,7 +1440,7 @@
         '<div class="filing-banner must-file">' +
           '<div class="filing-banner-icon">&#9940;</div>' +
           '<div><div class="filing-banner-title">Yes &mdash; you need to file a Self Assessment</div>' +
-          '<div class="filing-banner-desc">Based on what you&rsquo;ve ticked, HMRC requires a return for 2024/25. You must register by <strong>5 October 2025</strong> if you haven&rsquo;t already. The filing deadline is <strong>31 January 2026</strong>.</div></div>' +
+          '<div class="filing-banner-desc">Based on what you&rsquo;ve ticked, HMRC requires a return for 2025/26. The filing deadline is <strong>31 January 2027</strong>. Registration closed on 5 October 2026, so if you have not registered yet, do it now &mdash; late registration can attract a penalty.</div></div>' +
         '</div>';
       if (ctaRow) {
         ctaRow.innerHTML = '<button class="btn-primary btn-full" onclick="goTo(2)">Estimate what I&rsquo;ll owe &rarr;</button>';
@@ -1382,9 +1561,9 @@
         heroEl.classList.add('owed');
         labelEl.innerHTML = 'You\u2019ll owe HMRC';
         amountEl.textContent = fmt(r.balance);
-        var why = 'Your total tax liability for 2024/25 is ' + fmt(r.totalTaxLiability) +
+        var why = 'Your total tax liability for 2025/26 is ' + fmt(r.totalTaxLiability) +
                   (r.alreadyPaid > 0 ? ', and you\u2019ve already paid ' + fmt(r.alreadyPaid) + ' through PAYE' : '') +
-                  '. That leaves ' + fmt(r.balance) + ' due by 31 January 2026.';
+                  '. That leaves ' + fmt(r.balance) + ' due by 31 January 2027.';
         explainEl.textContent = why;
       } else if (r.balance < 0) {
         // Refund due
@@ -1401,28 +1580,21 @@
       }
     }
 
-    // Result boxes
-    var owingCls = r.balance > 0 ? 'warn' : 'good';
+    // P3: the hero above already carries the balance at full weight. These are
+    // the workings behind it, so they are quiet and equal — the fourth box used
+    // to repeat the hero figure, which left nothing isolated.
     document.getElementById('taxResultGrid').innerHTML =
-      '<div class="result-box sa">' +
-        '<div class="r-label">Total taxable income</div>' +
-        '<div class="r-amount">' + fmt(totalIncome) + '</div>' +
-        '<div class="r-sub">all sources combined</div>' +
+      '<div class="result-line">' +
+        '<div class="rl-label">Total taxable income</div>' +
+        '<div class="rl-amount">' + fmt(totalIncome) + '</div>' +
       '</div>' +
-      '<div class="result-box highlight">' +
-        '<div class="r-label">Total tax liability</div>' +
-        '<div class="r-amount">' + fmt(r.totalTaxLiability) + '</div>' +
-        '<div class="r-sub">income tax + NI</div>' +
+      '<div class="result-line">' +
+        '<div class="rl-label">Total tax liability <small>income tax + NI</small></div>' +
+        '<div class="rl-amount">' + fmt(r.totalTaxLiability) + '</div>' +
       '</div>' +
-      '<div class="result-box">' +
-        '<div class="r-label">Already paid (PAYE)</div>' +
-        '<div class="r-amount">' + fmt(r.alreadyPaid) + '</div>' +
-        '<div class="r-sub">deducted by employer</div>' +
-      '</div>' +
-      '<div class="result-box ' + owingCls + '">' +
-        '<div class="r-label">' + (r.balance > 0 ? 'Amount owed to HMRC' : 'Refund due') + '</div>' +
-        '<div class="r-amount">' + fmt(r.balance) + '</div>' +
-        '<div class="r-sub">' + (r.balance > 0 ? 'to pay by 31 Jan 2026' : 'HMRC will repay you') + '</div>' +
+      '<div class="result-line">' +
+        '<div class="rl-label">Already paid through PAYE</div>' +
+        '<div class="rl-amount">' + fmt(r.alreadyPaid) + '</div>' +
       '</div>';
 
     // Breakdown table
@@ -1473,7 +1645,7 @@
       guidance += '<div class="alert-box warning"><h4>Payments on Account may apply</h4>' +
         '<p>If your Self Assessment tax bill is over \u00a31,000, HMRC typically requires you to make Payments on Account &#8212; advance payments towards next year\u2019s bill due 31 January and 31 July. Budget for this.</p></div>';
     }
-    guidance += '<p style="font-size:0.75rem;color:var(--slate-light);margin-top:1rem;font-style:italic;">This estimate is illustrative only and does not account for all reliefs or circumstances. Figures based on 2024/25 tax rates. Always verify with HMRC or a qualified tax adviser.</p>';
+    guidance += '<p style="font-size:0.75rem;color:var(--slate-light);margin-top:1rem;font-style:italic;">This estimate is illustrative only and does not account for all reliefs or circumstances. Figures based on 2025/26 tax rates. Always verify with HMRC or a qualified tax adviser.</p>';
     document.getElementById('taxGuidance').innerHTML = guidance;
 
     // Show PDF CTA
@@ -1489,30 +1661,31 @@
     var totalIncome = d.emp + d.selfEmp + d.rental + d.dividends + d.other;
 
     var deadlines = [
-      { date: '5 October 2025', desc: 'Register for Self Assessment (if new to SA)', dot: 'next' },
-      { date: '31 October 2025', desc: 'Deadline for paper returns (2024/25 tax year)', dot: 'next' },
-      { date: '30 December 2025', desc: 'Online filing deadline to collect tax via PAYE (if owed \u226a\u00a33,000)', dot: 'next' },
-      { date: '31 January 2026', desc: 'Online filing deadline and any tax owed must be paid', dot: 'urgent' },
-      { date: '31 July 2026', desc: 'Second Payment on Account (if applicable)', dot: 'next' },
+      { date: '5 October 2026', desc: 'Register for Self Assessment \u2014 passed. Register now if you have not.', dot: 'passed' },
+      { date: '31 October 2026', desc: 'Paper return deadline (2025/26) \u2014 passed. File online instead.', dot: 'passed' },
+      { date: '30 December 2026', desc: 'File online by today to have tax under \u00a33,000 collected through your PAYE code', dot: 'urgent' },
+      { date: '31 January 2027', desc: 'Online filing deadline, and any tax owed must be paid', dot: 'urgent' },
+      { date: '31 July 2027', desc: 'Second Payment on Account (if applicable)', dot: 'next' },
     ];
 
-    var html = '<div style="font-size:0.82rem;font-weight:600;color:var(--navy);margin-bottom:0.5rem;">Key deadlines &#8212; 2024/25 tax year</div><div class="deadline-list">';
+    var html = '<div style="font-size:0.82rem;font-weight:600;color:var(--navy);margin-bottom:0.5rem;">Key deadlines &#8212; 2025/26 tax year</div><div class="deadline-list">';
     deadlines.forEach(function(d) {
       html += '<div class="deadline-item"><div class="deadline-dot ' + d.dot + '"></div><div class="deadline-date">' + d.date + '</div><div class="deadline-desc">' + d.desc + '</div></div>';
     });
     html += '</div>';
-    document.getElementById('deadlineSection').innerHTML = html;
+    var dls = document.getElementById('deadlineListSection');
+    if (dls) dls.innerHTML = html;
 
     document.getElementById('finalSummary').innerHTML =
       '<div class="summary-title">&#9998; Your Self Assessment summary</div>' +
       '<div class="summary-row"><span class="s-label">Total income (all sources)</span><span class="s-val">' + fmt(totalIncome) + '</span></div>' +
       '<div class="summary-row"><span class="s-label">Income tax liability</span><span class="s-val">' + fmt(r.tax + r.divTax) + '</span></div>' +
-      (d.selfEmp > 0 ? '<div class="summary-row"><span class="s-label">Class 2 &amp; 4 NI (self-employed)</span><span class="s-val">' + fmt(r.class4 + r.class2) + '</span></div>' : '') +
+      (d.selfEmp > 0 ? '<div class="summary-row"><span class="s-label">Class 4 NI (self-employed)</span><span class="s-val">' + fmt(r.class4 + r.class2) + '</span></div>' : '') +
       '<div class="summary-row"><span class="s-label">Total tax liability</span><span class="s-val sa">' + fmt(r.totalTaxLiability) + '</span></div>' +
       '<div class="summary-row"><span class="s-label">Already paid via PAYE</span><span class="s-val">' + fmt(r.alreadyPaid) + '</span></div>' +
-      '<div class="summary-row"><span class="s-label">' + (r.balance > 0 ? 'To pay by 31 Jan 2026' : 'Refund due') + '</span><span class="s-val ' + (r.balance > 0 ? 'warn' : 'good') + '">' + fmt(r.balance) + '</span></div>' +
+      '<div class="summary-row"><span class="s-label">' + (r.balance > 0 ? 'To pay by 31 Jan 2027' : 'Refund due') + '</span><span class="s-val ' + (r.balance > 0 ? 'warn' : 'good') + '">' + fmt(r.balance) + '</span></div>' +
       (r.extraRelief > 0 ? '<div class="summary-row"><span class="s-label">Higher rate relief to claim</span><span class="s-val good">' + fmt(r.extraRelief) + '</span></div>' : '') +
-      '<div class="summary-row"><span class="s-label">Filing deadline</span><span class="s-val">31 January 2026</span></div>';
+      '<div class="summary-row"><span class="s-label">Filing deadline</span><span class="s-val">31 January 2027</span></div>';
   }
 
   // ── NAVIGATION ─────────────────────────────────────────────────────────────
@@ -1610,8 +1783,8 @@
     if (!sec) return;
 
     var now = new Date();
-    var deadline = new Date('2026-01-31T23:59:59');
-    var registerBy = new Date('2025-10-05T23:59:59');
+    var deadline = new Date('2027-01-31T23:59:59');
+    var registerBy = new Date('2026-10-05T23:59:59');
     var msPerDay = 1000 * 60 * 60 * 24;
     var daysToFile = Math.ceil((deadline - now) / msPerDay);
     var daysToRegister = Math.ceil((registerBy - now) / msPerDay);
@@ -1628,8 +1801,8 @@
 
     sec.innerHTML =
       '<div class="deadline-hero ' + urgencyClass + '">' +
-        '<div class="dl-label">Filing deadline (2024/25)</div>' +
-        '<div class="dl-date">31 January 2026</div>' +
+        '<div class="dl-label">Filing deadline (2025/26)</div>' +
+        '<div class="dl-date">31 January 2027</div>' +
         '<div class="dl-days">' + dayText + '</div>' +
       '</div>';
 
@@ -1638,7 +1811,7 @@
         notice.innerHTML =
           '<div class="guidance-box" style="margin-top:1rem;">' +
             '<h4>Not registered yet?</h4>' +
-            '<p>If this is your first Self Assessment you need to register with HMRC by <strong>5 October 2025</strong> (' + daysToRegister + ' days). Register at <a href="https://www.gov.uk/register-for-self-assessment" target="_blank">gov.uk/register-for-self-assessment</a>. You\'ll receive your UTR within 10 working days.</p>' +
+            '<p>If this is your first Self Assessment you need to register with HMRC by <strong>5 October 2026</strong> (' + daysToRegister + ' days). Register at <a href="https://www.gov.uk/register-for-self-assessment" target="_blank">gov.uk/register-for-self-assessment</a>. You\'ll receive your UTR within 10 working days.</p>' +
           '</div>';
       } else {
         notice.innerHTML =
@@ -1690,12 +1863,12 @@
       doc.setFont('helvetica','bold'); doc.setFontSize(16); doc.setTextColor(...white);
       doc.text('MyPay',14,14); doc.setFont('helvetica','normal'); doc.text('Picture',33,14);
       doc.setFontSize(8); doc.setTextColor(180,180,180);
-      doc.text('My Self Assessment Report \u2014 2024/25', 14, 22);
+      doc.text('My Self Assessment Report \u2014 2025/26', 14, 22);
       doc.text('Generated ' + new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}), 196, 22, {align:'right'});
 
       var y = 36;
       doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.setTextColor(...navy);
-      doc.text('Self Assessment Estimate \u2014 2024/25', 14, y); y += 10;
+      doc.text('Self Assessment Estimate \u2014 2025/26', 14, y); y += 10;
 
       function section(title, rows) {
         doc.setFillColor(...sa); doc.rect(14,y,182,7,'F');
@@ -1726,21 +1899,21 @@
       ]);
       section('Tax Calculation', [
         ['Income tax liability', fmt(r.tax + r.divTax)],
-        ['Class 2 & 4 NI (self-employed)', fmt(r.class4 + r.class2)],
+        ['Class 4 NI (self-employed)', fmt(r.class4 + r.class2)],
         ['Total tax liability', fmt(r.totalTaxLiability)],
         ['Less: tax paid via PAYE', '\u2212 ' + fmt(r.alreadyPaid)],
-        [r.balance > 0 ? 'Balance to pay (by 31 Jan 2026)' : 'Refund due', fmt(r.balance)],
+        [r.balance > 0 ? 'Balance to pay (by 31 Jan 2027)' : 'Refund due', fmt(r.balance)],
       ]);
       section('Key Deadlines', [
-        ['Register for SA (if new)', '5 October 2025'],
-        ['Online filing deadline', '31 January 2026'],
-        ['Tax payment deadline', '31 January 2026'],
+        ['Register for SA (if new)', '5 October 2026 (passed)'],
+        ['Online filing deadline', '31 January 2027'],
+        ['Tax payment deadline', '31 January 2027'],
       ]);
 
       var ph = doc.internal.pageSize.height;
       doc.setFillColor(...light); doc.rect(0,ph-18,210,18,'F');
       doc.setFont('helvetica','italic'); doc.setFontSize(7); doc.setTextColor(120,120,140);
-      doc.text('Illustrative only \u2014 not financial or tax advice. Based on 2024/25 UK tax rates. Verify with HMRC or a qualified tax adviser before filing.', 14, ph-10);
+      doc.text('Illustrative only \u2014 not financial or tax advice. Based on 2025/26 UK tax rates. Verify with HMRC or a qualified tax adviser before filing.', 14, ph-10);
       doc.text('mypaypicture.com', 196, ph-4, {align:'right'});
       doc.save('MyPayPicture-SelfAssessment-Report.pdf');
     });
@@ -1763,7 +1936,7 @@
 
   // ── CHAT ───────────────────────────────────────────────────────────────────
   var WORKER_URL = 'https://mypaypicture-api.proud-truth-9c88.workers.dev';
-  var SYS_PROMPT = 'You are a helpful UK tax assistant embedded in MyPayPicture\'s My Self Assessment tool. This tool helps people understand whether they need to file a Self Assessment return, estimate their tax liability, and know what to do next.\n\nKey topics: Self Assessment triggers (self-employment, rental income, dividends over \u00a3500, income over \u00a3100k, HICBC, capital gains), 2024/25 tax rates (personal allowance \u00a312,570, basic rate 20% to \u00a350,270, higher rate 40% to \u00a3125,140), Class 2 and 4 NI for self-employed, dividend tax rates (8.75% basic, 33.75% higher), higher rate pension and Gift Aid relief, Payments on Account, key deadlines (registration 5 Oct 2025, online filing 31 Jan 2026).\n\nRules:\n- UK English, 2024/25 rates\n- General information only, not personalised tax advice\n- Always recommend verifying with HMRC or a qualified accountant/tax adviser\n- Plain English, reassuring tone \u2014 Self Assessment is anxiety-inducing for many people';
+  var SYS_PROMPT = 'You are a helpful UK tax assistant embedded in MyPayPicture\'s My Self Assessment tool. This tool helps people understand whether they need to file a Self Assessment return, estimate their tax liability, and know what to do next.\n\nKey topics: Self Assessment triggers (self-employment, rental income, dividends over \u00a3500, income over \u00a3100k, HICBC, capital gains), 2025/26 tax rates (personal allowance \u00a312,570, basic rate 20% to \u00a350,270, higher rate 40% to \u00a3125,140), Class 4 NI for self-employed at 6% and 2% (compulsory Class 2 was abolished in April 2024), dividend tax rates (8.75% basic, 33.75% higher), higher rate pension and Gift Aid relief, Payments on Account, key deadlines for the 2025/26 return (registration closed 5 Oct 2026, online filing and payment 31 Jan 2027, PAYE-coding option 30 Dec 2026).\n\nRules:\n- UK English, 2025/26 rates\n- General information only, not personalised tax advice\n- Always recommend verifying with HMRC or a qualified accountant/tax adviser\n- Plain English, reassuring tone \u2014 Self Assessment is anxiety-inducing for many people';
 
   document.addEventListener('input', function() {
     if (typeof checkAndShowPdfCta === 'function') checkAndShowPdfCta();
@@ -1855,9 +2028,54 @@
 <footer style="background:#314855; padding:2.5rem; border-top:3px solid #ffdb00; margin-top:2rem;">
   <div style="max-width:920px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
     <div style="font-family:'Nunito', sans-serif; font-size:1.3rem; color:white; font-weight:800;">MyPay<em style="font-style:italic; color:#ffdb00;">Picture</em></div>
-    <p style="color:rgba(255,255,255,0.3); font-size:0.78rem; max-width:520px; line-height:1.6; margin:0;">Illustrative scenarios only &mdash; not financial, tax or legal advice. Always consult a qualified adviser before making decisions. No data is stored. &copy; MyPayPicture 2025.</p>
+    <p style="color:rgba(255,255,255,0.3); font-size:0.78rem; max-width:520px; line-height:1.6; margin:0;">Illustrative scenarios only &mdash; not financial, tax or legal advice. Always consult a qualified adviser before making decisions. Nothing you enter leaves your device. &copy; MyPayPicture 2026.</p>
   </div>
 </footer>
 <!-- /canonical footer -->
+<script data-cfasync="false">
+/* Money field guards (shared).
+   1. A focused type="number" input changes value on scroll in most browsers,
+      which silently corrupts a figure the user has already entered.
+   2. A mistyped extra zero otherwise produces a confident, well-formatted,
+      wrong answer. Fields carrying data-sane-max get an inline sanity note. */
+(function(){
+  function isNum(el){ return el && el.tagName === 'INPUT' && el.type === 'number'; }
+
+  document.addEventListener('wheel', function(e){
+    if (isNum(document.activeElement) && document.activeElement === e.target) {
+      document.activeElement.blur();
+    }
+  }, { passive: true });
+
+  function noteFor(el){
+    var id = el.id + '__sane';
+    var n = document.getElementById(id);
+    if (!n) {
+      n = document.createElement('p');
+      n.id = id;
+      n.className = 'sanity-note';
+      n.setAttribute('role','status');
+      (el.closest('.field-group') || el.parentNode).appendChild(n);
+    }
+    return n;
+  }
+  function checkSanity(el){
+    var max = parseFloat(el.getAttribute('data-sane-max'));
+    if (!max) return;
+    var v = parseFloat(el.value);
+    var n = noteFor(el);
+    if (!isNaN(v) && v > max) {
+      n.textContent = el.getAttribute('data-sane-msg') ||
+        'That looks unusually high \u2014 check you have not added a zero.';
+      n.classList.add('show');
+    } else {
+      n.classList.remove('show');
+    }
+  }
+  document.addEventListener('input', function(e){
+    if (isNum(e.target) && e.target.hasAttribute('data-sane-max')) checkSanity(e.target);
+  });
+})();
+</script>
 </body>
 </html>

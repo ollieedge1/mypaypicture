@@ -23,6 +23,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,700&display=swap" rel="stylesheet">
 <style>
+  .sanity-note {
+    display:none; margin-top:0.4rem; font-size:0.76rem; line-height:1.45;
+    color:#92400e; background:#fffbeb; border:1px solid #fde68a;
+    border-radius:8px; padding:0.45rem 0.6rem;
+  }
+  .sanity-note.show { display:block; }
+
   :root {
     --ink:         #1c1612;
     --ink-mid:     #28201a;
@@ -545,7 +552,7 @@
       <h1>What might your<br><em>estate owe?</em></h1>
       <p>Estimate your inheritance tax, understand how the allowances work, and see the legitimate ways families reduce it.</p>
       <a class="hero-cta" href="#start">Start here &mdash; the calculator is free <span class="arrow">&#9662;</span></a>
-      <div class="hero-trust"><span><span class="tick" style="color:var(--sky)">&#10003;</span> Free, no signup</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> Nothing stored</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> 2026/27 rates</span></div>
+      <div class="hero-trust"><span><span class="tick" style="color:var(--sky)">&#10003;</span> Free, no signup</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> Nothing leaves your device</span><span><span class="tick" style="color:var(--sky)">&#10003;</span> 2026/27 rates</span></div>
     </div>
     <div class="hero-visual">
       <div class="hero-visual-frame">
@@ -599,14 +606,14 @@
       <div class="field-group">
         <label>Your home</label>
         <div class="input-wrap"><span class="input-prefix">£</span>
-          <input type="number" id="homeValue" placeholder="e.g. 450000" min="0" oninput="recalc()">
+          <input inputmode="decimal" type="number" id="homeValue" placeholder="e.g. 450000" min="0" oninput="recalc()">
         </div>
         <p class="hint">Your main residence. Leave blank if you rent.</p>
       </div>
       <div class="field-group">
         <label>Savings &amp; cash</label>
         <div class="input-wrap"><span class="input-prefix">£</span>
-          <input type="number" id="savings" placeholder="e.g. 80000" min="0" oninput="recalc()">
+          <input inputmode="decimal" type="number" id="savings" placeholder="e.g. 80000" min="0" oninput="recalc()">
         </div>
         <p class="hint">Bank accounts, ISAs, premium bonds.</p>
       </div>
@@ -616,14 +623,14 @@
       <div class="field-group">
         <label>Investments</label>
         <div class="input-wrap"><span class="input-prefix">£</span>
-          <input type="number" id="investments" placeholder="e.g. 120000" min="0" oninput="recalc()">
+          <input inputmode="decimal" type="number" id="investments" placeholder="e.g. 120000" min="0" oninput="recalc()">
         </div>
         <p class="hint">Shares, funds, GIAs. Not pensions.</p>
       </div>
       <div class="field-group">
         <label>Other assets</label>
         <div class="input-wrap"><span class="input-prefix">£</span>
-          <input type="number" id="otherAssets" placeholder="e.g. 30000" min="0" oninput="recalc()">
+          <input inputmode="decimal" type="number" id="otherAssets" placeholder="e.g. 30000" min="0" oninput="recalc()">
         </div>
         <p class="hint">Cars, valuables, second properties, business assets.</p>
       </div>
@@ -633,14 +640,14 @@
       <div class="field-group">
         <label>Debts &amp; mortgage</label>
         <div class="input-wrap"><span class="input-prefix">£</span>
-          <input type="number" id="debts" placeholder="e.g. 100000" min="0" oninput="recalc()">
+          <input inputmode="decimal" type="number" id="debts" placeholder="e.g. 100000" min="0" oninput="recalc()">
         </div>
         <p class="hint">Outstanding mortgage, loans, credit cards. Reduces the estate.</p>
       </div>
       <div class="field-group">
         <label>Pensions (defined contribution)</label>
         <div class="input-wrap"><span class="input-prefix">£</span>
-          <input type="number" id="pensions" placeholder="e.g. 0" min="0" oninput="recalc()">
+          <input inputmode="decimal" type="number" id="pensions" placeholder="e.g. 0" min="0" oninput="recalc()">
         </div>
         <p class="hint">See the note below before filling this in.</p>
       </div>
@@ -1026,10 +1033,55 @@
 <footer style="background:#314855; padding:2.5rem; border-top:3px solid #ffdb00; margin-top:2rem;">
   <div style="max-width:920px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
     <div style="font-family:'Nunito', sans-serif; font-size:1.3rem; color:white; font-weight:800;">MyPay<em style="font-style:italic; color:#ffdb00;">Picture</em></div>
-    <p style="color:rgba(255,255,255,0.3); font-size:0.78rem; max-width:520px; line-height:1.6; margin:0;">Illustrative scenarios only &mdash; not financial, tax or legal advice. Always consult a qualified adviser before making decisions. No data is stored. &copy; MyPayPicture 2025.</p>
+    <p style="color:rgba(255,255,255,0.3); font-size:0.78rem; max-width:520px; line-height:1.6; margin:0;">Illustrative scenarios only &mdash; not financial, tax or legal advice. Always consult a qualified adviser before making decisions. Nothing you enter leaves your device. &copy; MyPayPicture 2026.</p>
   </div>
 </footer>
 <!-- /canonical footer -->
 
+<script data-cfasync="false">
+/* Money field guards (shared).
+   1. A focused type="number" input changes value on scroll in most browsers,
+      which silently corrupts a figure the user has already entered.
+   2. A mistyped extra zero otherwise produces a confident, well-formatted,
+      wrong answer. Fields carrying data-sane-max get an inline sanity note. */
+(function(){
+  function isNum(el){ return el && el.tagName === 'INPUT' && el.type === 'number'; }
+
+  document.addEventListener('wheel', function(e){
+    if (isNum(document.activeElement) && document.activeElement === e.target) {
+      document.activeElement.blur();
+    }
+  }, { passive: true });
+
+  function noteFor(el){
+    var id = el.id + '__sane';
+    var n = document.getElementById(id);
+    if (!n) {
+      n = document.createElement('p');
+      n.id = id;
+      n.className = 'sanity-note';
+      n.setAttribute('role','status');
+      (el.closest('.field-group') || el.parentNode).appendChild(n);
+    }
+    return n;
+  }
+  function checkSanity(el){
+    var max = parseFloat(el.getAttribute('data-sane-max'));
+    if (!max) return;
+    var v = parseFloat(el.value);
+    var n = noteFor(el);
+    if (!isNaN(v) && v > max) {
+      n.textContent = el.getAttribute('data-sane-msg') ||
+        'That looks unusually high \u2014 check you have not added a zero.';
+      n.classList.add('show');
+    } else {
+      n.classList.remove('show');
+    }
+  }
+  document.addEventListener('input', function(e){
+    if (isNum(e.target) && e.target.hasAttribute('data-sane-max')) checkSanity(e.target);
+  });
+})();
+</script>
 </body>
 </html>
